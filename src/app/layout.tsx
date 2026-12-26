@@ -34,7 +34,7 @@ const negocio = Object.values(SEDES).map((s) => ({
   telephone: `+${s.whatsapp}`,
   address: { "@type": "PostalAddress", streetAddress: s.direccion, addressLocality: s.nombre, addressCountry: "PE" },
   areaServed: ZONAS,
-  hasMap: s.mapa,
+  hasMap: s.ficha,
   sameAs: [FACEBOOK, TIKTOK],
 }));
 

@@ -20,11 +20,11 @@ const PASOS = [
   { titulo: "Recíbela en tu obra", texto: "Preparamos tu pedido a la medida y gestionamos la logística para que llegue directamente." },
 ];
 
-const COMPROMISOS = [
-  "Operamos hace más de 5 años. Somos tu ferretería de confianza en Nasca.",
-  "Entregamos en Nasca, Marcona, Lomas, Acarí, Bella Unión y Chala.",
-  "Coordinamos la entrega directamente en tu obra. Ahorra tiempo y traslados.",
-  "Catálogo = realidad: lo que ves, lo tenemos.",
+const RAZONES = [
+  { titulo: "Más de 5 años en Nasca", texto: "Somos tu ferretería de confianza.", href: "/nosotros", enlace: "Conoce al equipo" },
+  { titulo: `Llegamos a ${REPARTO.length} lugares`, texto: "Nasca, Marcona, Lomas, Acarí, Bella Unión y Chala.", href: "#entregas", enlace: "Mira dónde entregamos" },
+  { titulo: "Directo a tu obra", texto: "Coordinamos la entrega contigo. Ahorra tiempo y traslados.", href: "/servicios", enlace: "Cómo es la entrega" },
+  { titulo: "Lo que ves, lo tenemos", texto: "El catálogo muestra lo que hay en almacén.", href: "/productos", enlace: "Ver productos" },
 ];
 
 export default function Inicio() {
@@ -57,11 +57,19 @@ export default function Inicio() {
       </section>
       <div className="fleje" aria-hidden="true" />
 
-      <section aria-label="Por qué Yabar" className="contenedor pt-12 md:pt-16">
-        <ul className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
-          {COMPROMISOS.map((c) => (
-            <li key={c} className="border-t-2 border-tinta py-5 text-lg leading-snug font-semibold">
-              {c}
+      <section className="contenedor grid gap-10 pt-16 md:grid-cols-[1fr_1.15fr] md:gap-16 md:pt-24">
+        <div>
+          <h2 className="titular text-[clamp(2rem,4.5vw,3.5rem)]">Por qué comprar en Yabar</h2>
+          <Image src="/fotos/equipo.jpg" alt="Equipo de Yabar en el almacén de la tienda" width={1307} height={840} sizes="(min-width: 768px) 44vw, 100vw" className="mt-8 w-full" />
+        </div>
+        <ul className="border-t-4 border-tinta md:self-end">
+          {RAZONES.map((r) => (
+            <li key={r.titulo} className="border-b border-linea">
+              <Link href={r.href} className="group block py-5">
+                <strong className="titular block text-[clamp(1.5rem,2.4vw,2.1rem)]">{r.titulo}</strong>
+                <span className="mt-2 block text-lg text-tierra">{r.texto}</span>
+                <span className="mt-2 inline-block font-semibold underline decoration-2 underline-offset-4 group-hover:decoration-coral">{r.enlace}</span>
+              </Link>
             </li>
           ))}
         </ul>
@@ -78,6 +86,24 @@ export default function Inicio() {
                 <span className="mt-1.5 block">{c.texto}</span>
               </span>
             </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="fijo overflow-clip bg-coral py-16 text-tinta md:py-24">
+        <div className="contenedor flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <h2 className="titular text-[clamp(2.5rem,7vw,5.5rem)]">Marcas que conoces</h2>
+          <p className="max-w-xs text-lg font-semibold">{MARCAS.length} marcas, desde el fierro hasta la pintura.</p>
+        </div>
+        <div className="marcas mt-10 md:mt-14">
+          {[MARCAS.slice(0, 6), MARCAS.slice(6)].map((fila) => (
+            <ul key={fila[0].nombre} className="marcas-fila">
+              {fila.map((m) => (
+                <li key={m.nombre} className="group overflow-hidden bg-white">
+                  <Image src={`/logos/${m.archivo}`} alt={m.nombre} width={560} height={320} sizes="(min-width: 768px) 21vw, 45vw" className="foto-zoom h-auto w-full" />
+                </li>
+              ))}
+            </ul>
           ))}
         </div>
       </section>
@@ -99,7 +125,7 @@ export default function Inicio() {
         </div>
       </section>
 
-      <section className="grid md:grid-cols-2">
+      <section id="entregas" className="grid scroll-mt-18 md:grid-cols-2">
         <div className="relative min-h-80">
           <Image src="/fotos/hero-camion.jpg" alt="Camión de Yabar en la carretera hacia Acarí" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
         </div>
@@ -115,17 +141,6 @@ export default function Inicio() {
             ))}
           </ol>
         </div>
-      </section>
-
-      <section className="contenedor py-16 md:py-24">
-        <h2 className="titular text-[clamp(2rem,4.5vw,3.5rem)]">Marcas que conoces</h2>
-        <ul className="mt-10 grid grid-cols-3 border-t border-l border-linea sm:grid-cols-4 lg:grid-cols-6">
-          {MARCAS.map((m) => (
-            <li key={m.nombre} className="placa grid h-28 place-items-center border-r border-b border-linea p-5">
-              <Image src={`/marcas/${m.archivo}`} alt={m.nombre} width={160} height={80} className="max-h-14 w-auto object-contain" />
-            </li>
-          ))}
-        </ul>
       </section>
 
       <Cierre titulo="¿Ya sabes qué te falta?" texto="Arma tu lista y pide tu cotización a la sede más cercana." />

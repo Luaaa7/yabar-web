@@ -2,21 +2,23 @@ export type SedeId = "nasca" | "acari";
 
 export const SEDES: Record<
   SedeId,
-  { nombre: string; direccion: string; telefono: string; whatsapp: string; mapa: string }
+  { nombre: string; direccion: string; telefono: string; whatsapp: string; mapa: string; ficha: string }
 > = {
   nasca: {
     nombre: "Nasca",
     direccion: "Carretera Interoceánica 8450, Nasca",
     telefono: "958 345 849",
     whatsapp: "51958345849",
-    mapa: "https://www.google.com/maps/search/?api=1&query=Carr.+Interoce%C3%A1nica+8450+Nazca+Peru",
+    mapa: "https://www.google.com/maps/dir/?api=1&destination=Ferreteria+Yabar+Nazca&destination_place_id=ChIJhTtN81QfFJERe0tynnQHTu4",
+    ficha: "https://maps.google.com/maps?cid=17171670626666171259",
   },
   acari: {
     nombre: "Acarí",
     direccion: "Calle Ricardo Palma Mz 15 Lote 17, frente al complejo deportivo",
     telefono: "945 531 058",
     whatsapp: "51945531058",
-    mapa: "https://www.google.com/maps/search/?api=1&query=Calle+Ricardo+Palma+Acar%C3%AD+Arequipa+Peru",
+    mapa: "https://www.google.com/maps/dir/?api=1&destination=Ferreteria+Yabar+Acari&destination_place_id=ChIJA8oXOwDHFZERFzYxYj9Moow",
+    ficha: "https://maps.google.com/maps?cid=10133745946651080215",
   },
 };
 
@@ -35,17 +37,17 @@ export const REPARTO = [
 export const ZONAS = REPARTO.map((z) => z.nombre);
 
 export const MARCAS = [
-  { nombre: "Aceros Arequipa", archivo: "aceros-arequipa.png" },
-  { nombre: "Cemento Sol", archivo: "sol.png" },
-  { nombre: "Cemento Apu", archivo: "apu.png" },
-  { nombre: "Cemento Andino", archivo: "cemento-andino.png" },
-  { nombre: "Pavco", archivo: "pavco.png" },
-  { nombre: "Lark", archivo: "lark.png" },
-  { nombre: "Truper", archivo: "truper.png" },
-  { nombre: "Forte", archivo: "forte.png" },
-  { nombre: "Rotoplas", archivo: "rotoplas.png" },
-  { nombre: "Indeco", archivo: "indeco.png" },
-  { nombre: "Bticino", archivo: "bticino.png" },
+  { nombre: "Aceros Arequipa", archivo: "aceros-arequipa.webp" },
+  { nombre: "Cemento Sol", archivo: "sol.webp" },
+  { nombre: "Cemento Apu", archivo: "apu.webp" },
+  { nombre: "Cemento Andino", archivo: "cemento-andino.webp" },
+  { nombre: "Pavco", archivo: "pavco.webp" },
+  { nombre: "Lark", archivo: "lark.webp" },
+  { nombre: "Truper", archivo: "truper.webp" },
+  { nombre: "Forte", archivo: "forte.webp" },
+  { nombre: "Rotoplas", archivo: "rotoplas.webp" },
+  { nombre: "Indeco", archivo: "indeco.webp" },
+  { nombre: "Bticino", archivo: "bticino.webp" },
   { nombre: "CPP", archivo: "cpp.webp" },
 ];
 

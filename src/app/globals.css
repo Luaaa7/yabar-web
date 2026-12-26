@@ -164,6 +164,24 @@ dialog.panel::backdrop {
   background: var(--color-coral);
 }
 
+/* Marcas: cuadrícula por defecto; dos filas que se cruzan al bajar si el navegador puede. */
+.marcas {
+  display: grid;
+  gap: 0.75rem;
+  view-timeline: --marcas block;
+}
+.marcas-fila {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+@media (min-width: 48rem) {
+  .marcas-fila {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
 .foto-zoom {
   transition: scale 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -209,6 +227,16 @@ dialog.panel::backdrop {
       animation-timeline: --ruta;
       animation-range: cover 25% cover 60%;
     }
+    .marcas-fila {
+      width: max-content;
+      grid-template-columns: repeat(6, clamp(10.5rem, 21vw, 26rem));
+      animation: cruzar linear both;
+      animation-timeline: --marcas;
+      animation-range: cover 24% cover 74%;
+    }
+    .marcas-fila:nth-child(2) {
+      animation-direction: reverse;
+    }
   }
 }
 @keyframes estirar {
@@ -227,6 +255,11 @@ dialog.panel::backdrop {
 @keyframes contar {
   from {
     transform: scale(1.5);
+  }
+}
+@keyframes cruzar {
+  to {
+    transform: translateX(calc(100vw - 100%));
   }
 }
 @keyframes recorrer {

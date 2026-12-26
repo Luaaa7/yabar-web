@@ -4,7 +4,7 @@ import { Cabecera } from "@/componentes/Cabecera";
 import { PanelLista } from "@/componentes/PanelLista";
 import { Pie } from "@/componentes/Pie";
 import { SCRIPT_TEMA } from "@/lib/tema";
-import { FACEBOOK, SEDES, TIKTOK, URL_SITIO } from "@/datos/negocio";
+import { FACEBOOK, SEDES, TIKTOK, URL_SITIO, ZONAS } from "@/datos/negocio";
 import "./globals.css";
 
 const archivo = localFont({
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(URL_SITIO),
   title: { default: "Yabar Ferretería | Materiales de construcción en Nasca y Acarí", template: "%s | Yabar Ferretería" },
   description:
-    "Fierro, ladrillo, tuberías y más en Nasca y Acarí. Arma tu lista de materiales y pide tu cotización por WhatsApp. Entregamos en tu obra.",
+    "Fierro, cemento, ladrillo y tubería en Nasca y Acarí. Arma tu lista de materiales y pide tu cotización por WhatsApp. Entregamos en tu obra.",
   openGraph: { locale: "es_PE", type: "website", siteName: "Yabar Ferretería", images: ["/fotos/rebar-stack.jpg"] },
 };
 
@@ -27,10 +27,14 @@ export const viewport: Viewport = { themeColor: "#f7472f" };
 const negocio = Object.values(SEDES).map((s) => ({
   "@context": "https://schema.org",
   "@type": "HardwareStore",
+  "@id": `${URL_SITIO}/#${s.nombre}`,
+  image: `${URL_SITIO}/fotos/equipo.jpg`,
   name: `Yabar Ferretería ${s.nombre}`,
   url: URL_SITIO,
   telephone: `+${s.whatsapp}`,
   address: { "@type": "PostalAddress", streetAddress: s.direccion, addressLocality: s.nombre, addressCountry: "PE" },
+  areaServed: ZONAS,
+  hasMap: s.mapa,
   sameAs: [FACEBOOK, TIKTOK],
 }));
 

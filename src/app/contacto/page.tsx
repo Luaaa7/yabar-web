@@ -3,14 +3,16 @@ import { Encabezado } from "@/componentes/Bloques";
 import { enlaceWhatsapp, HORARIO, SEDES, type SedeId } from "@/datos/negocio";
 
 export const metadata: Metadata = {
-  title: "Contacto",
+  title: "Contacto en Nasca y Acarí",
+  alternates: { canonical: "/contacto" },
   description: "Direcciones, teléfonos y horario de Yabar Ferretería en Nasca y Acarí.",
 };
 
 const PREGUNTAS = [
-  { p: "¿Hacen entregas en obra?", r: "Sí, en Nasca, Marcona, Lomas, Acarí, Bella Unión y Chala. Si tu obra queda en otro lugar, consúltanos." },
-  { p: "¿Cómo pido una cotización?", r: "Arma tu lista en la página de productos y envíala por WhatsApp. Te respondemos con precio y disponibilidad." },
-  { p: "¿Alquilan maquinaria?", r: "Sí, montacargas de 2 a 2.5 toneladas, por hora. Consulta la disponibilidad por WhatsApp." },
+  { p: "¿Hacen entregas en obra?", r: "Sí, realizamos entrega directa de materiales en tu obra en Nasca, Marcona, Lomas, Acarí, Bella Unión y Chala. Si tu obra queda en otro lugar, consúltanos." },
+  { p: "¿Cómo cotizo un producto?", r: "Arma tu lista en la página de productos y envíala por WhatsApp. También puedes escribirnos e indicarnos qué necesitas, las cantidades y la fecha. Te respondemos rápido con precio y disponibilidad." },
+  { p: "¿Alquilan maquinaria?", r: "Sí, alquiler por hora para tu proyecto. Tenemos montacargas de 2 a 2.5 toneladas. Consulta disponibilidad y tarifas por WhatsApp." },
+  { p: "¿Cuál es su horario de atención?", r: HORARIO },
   { p: "¿Y si no encuentro un producto?", r: "Escríbelo en tu lista con tus palabras. Si no lo tenemos, te ayudamos a conseguirlo." },
 ];
 
@@ -50,10 +52,10 @@ export default function Contacto() {
           <h2 className="titular text-[clamp(1.9rem,3.6vw,3rem)]">Preguntas frecuentes</h2>
           <div>
             {PREGUNTAS.map(({ p, r }) => (
-              <details key={p} className="group border-t-2 border-tinta">
+              <details key={p} className="desplegable group border-t-2 border-tinta">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg font-bold">
                   {p}
-                  <span aria-hidden="true" className="text-2xl group-open:rotate-45">
+                  <span aria-hidden="true" className="text-2xl transition-transform duration-200 group-open:rotate-45">
                     +
                   </span>
                 </summary>

@@ -7,7 +7,8 @@ import { NavProductos } from "@/componentes/NavProductos";
 import { FAMILIAS } from "@/datos/catalogo";
 
 export const metadata: Metadata = {
-  title: "Productos",
+  title: "Fierro, cemento, ladrillo y tubería en Nasca",
+  alternates: { canonical: "/productos" },
   description: "Fierro Aceros Arequipa, cemento Apu, Sol y Andino, ladrillo Lark y tubería Pavco en Nasca y Acarí. Elige medidas y cantidades y cotiza por WhatsApp.",
 };
 

@@ -8,7 +8,7 @@ export function Pie() {
     <footer className="fijo sobre-oscuro bg-tinta text-white">
       <div className="contenedor grid gap-10 py-14 md:grid-cols-[1.2fr_1fr_1fr]">
         <div>
-          <Image src="/marca/logo-blanco.png" alt="Yabar" width={737} height={111} className="h-6 w-auto" />
+          <Image src="/marca/isotipo-blanco.png" alt="Yabar" width={359} height={237} className="h-11 w-auto" />
           <p className="mt-5 max-w-xs text-white/75">Materiales de construcción en Nasca y Acarí, con entrega en tu obra.</p>
           <p className="mt-2 flex flex-wrap gap-x-6">
             <a href={FACEBOOK} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 py-2.5 underline-offset-4 hover:underline">

@@ -4,7 +4,8 @@ import { Cierre, Encabezado } from "@/componentes/Bloques";
 import { EnlacesSede } from "@/componentes/EnlacesSede";
 
 export const metadata: Metadata = {
-  title: "Servicios",
+  title: "Entrega en obra y alquiler de montacargas en Nasca",
+  alternates: { canonical: "/servicios" },
   description: "Entrega de materiales en obra, alquiler de montacargas por hora y asesoría para elegir materiales en Nasca, Acarí y alrededores.",
 };
 

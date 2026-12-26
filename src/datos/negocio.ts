@@ -24,7 +24,15 @@ export const HORARIO = "Lunes a sábado, 7:30 a. m. a 6:30 p. m.";
 export const FACEBOOK = "https://www.facebook.com/yabar.peru";
 export const TIKTOK = "https://www.tiktok.com/@yabar.ferreteria";
 export const URL_SITIO = "https://yabar-web.vercel.app";
-export const ZONAS = ["Nasca", "Marcona", "Lomas", "Acarí", "Bella Unión", "Chala"];
+export const REPARTO = [
+  { nombre: "Nasca", detalle: "Nuestra base principal." },
+  { nombre: "Marcona", detalle: "Entrega directa en obra." },
+  { nombre: "Lomas", detalle: "Entrega coordinada en obra." },
+  { nombre: "Acarí", detalle: "Segunda sede, atención directa." },
+  { nombre: "Bella Unión", detalle: "Entrega en obra." },
+  { nombre: "Chala", detalle: "Cobertura hasta la costa." },
+];
+export const ZONAS = REPARTO.map((z) => z.nombre);
 
 export const MARCAS = [
   { nombre: "Aceros Arequipa", archivo: "aceros-arequipa.png" },

@@ -68,7 +68,7 @@ export function Cabecera() {
         >
           Mi lista
           {total > 0 && (
-            <span className="grid h-6 min-w-6 place-items-center bg-white px-1.5 text-sm font-bold text-tinta tabular-nums">{total}</span>
+            <span key={total} className="cuenta grid h-6 min-w-6 place-items-center bg-white px-1.5 text-sm font-bold text-tinta tabular-nums">{total}</span>
           )}
         </button>
         <button

@@ -21,11 +21,11 @@ export function Cabecera() {
 
   return (
     <header className="fijo sticky top-0 z-30 bg-coral text-tinta">
-      <div className="contenedor flex h-18 items-center gap-3 md:gap-6">
-        <Link href="/" aria-label="Yabar, inicio" onClick={() => setAbierto(false)}>
-          <Image src="/marca/logo-negro.png" alt="Yabar" width={736} height={111} className="h-5 w-auto sm:h-6" loading="eager" />
+      <div className="contenedor flex h-18 items-center gap-1 sm:gap-3 lg:gap-6">
+        <Link href="/" aria-label="Yabar, inicio" className="shrink-0 py-3.5" onClick={() => setAbierto(false)}>
+          <Image src="/marca/logo-negro.png" alt="Yabar" width={736} height={111} className="h-4 w-auto min-[400px]:h-5 sm:h-6" loading="eager" />
         </Link>
-        <nav aria-label="Principal" className="ml-auto hidden gap-7 font-semibold md:flex">
+        <nav aria-label="Principal" className="ml-auto hidden gap-4 font-semibold md:flex lg:gap-7">
           {ENLACES.map((e) => (
             <Link
               key={e.href}
@@ -41,7 +41,7 @@ export function Cabecera() {
         <button
           type="button"
           onClick={abrirLista}
-          className="flex h-11 cursor-pointer items-center gap-2 bg-tinta px-4 font-semibold text-white hover:bg-tierra"
+          className="flex h-11 cursor-pointer shrink-0 items-center gap-2 bg-tinta px-3 whitespace-nowrap sm:px-4 font-semibold text-white hover:bg-tierra"
         >
           Mi lista
           {total > 0 && (

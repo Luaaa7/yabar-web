@@ -27,7 +27,7 @@ export function Cantidad({ id, paso, descripcion, unidades }: Props) {
         type="button"
         onClick={() => ponerCantidad(id, cantidad - paso)}
         aria-label={`Quitar ${paso} de ${descripcion}`}
-        className="w-11 cursor-pointer text-xl hover:bg-tierra"
+        className="w-11 shrink-0 cursor-pointer text-xl hover:bg-tierra"
       >
         −
       </button>
@@ -45,7 +45,7 @@ export function Cantidad({ id, paso, descripcion, unidades }: Props) {
         type="button"
         onClick={() => ponerCantidad(id, cantidad + paso)}
         aria-label={`Agregar ${paso} de ${descripcion}`}
-        className="w-11 cursor-pointer text-xl hover:bg-tierra"
+        className="w-11 shrink-0 cursor-pointer text-xl hover:bg-tierra"
       >
         +
       </button>

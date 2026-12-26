@@ -25,7 +25,7 @@ export default function Contacto() {
             <address key={id} className="border-t-4 border-tinta pt-6 not-italic">
               <h2 className="titular text-[clamp(2rem,4vw,3.25rem)]">{s.nombre}</h2>
               <p className="mt-4 max-w-sm text-lg text-tierra">{s.direccion}</p>
-              <a href={`tel:+${s.whatsapp}`} className="mt-4 inline-block text-2xl font-bold tabular-nums hover:underline">
+              <a href={`tel:+${s.whatsapp}`} className="mt-2 inline-block py-2 text-2xl font-bold tabular-nums hover:underline">
                 {s.telefono}
               </a>
               <div className="mt-6 flex flex-wrap gap-2">

@@ -4,7 +4,7 @@ import { Cabecera } from "@/componentes/Cabecera";
 import { PanelLista } from "@/componentes/PanelLista";
 import { Pie } from "@/componentes/Pie";
 import { SCRIPT_TEMA } from "@/lib/tema";
-import { FACEBOOK, SEDES, URL_SITIO } from "@/datos/negocio";
+import { FACEBOOK, SEDES, TIKTOK, URL_SITIO } from "@/datos/negocio";
 import "./globals.css";
 
 const archivo = localFont({
@@ -31,7 +31,7 @@ const negocio = Object.values(SEDES).map((s) => ({
   url: URL_SITIO,
   telephone: `+${s.whatsapp}`,
   address: { "@type": "PostalAddress", streetAddress: s.direccion, addressLocality: s.nombre, addressCountry: "PE" },
-  sameAs: [FACEBOOK],
+  sameAs: [FACEBOOK, TIKTOK],
 }));
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

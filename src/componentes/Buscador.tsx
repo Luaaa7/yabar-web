@@ -34,7 +34,7 @@ export function Buscador() {
               key={e}
               type="button"
               onClick={() => setConsulta(e)}
-              className="cursor-pointer py-1 font-semibold underline decoration-2 underline-offset-4 hover:no-underline"
+              className="cursor-pointer py-2.5 font-semibold underline decoration-2 underline-offset-4 hover:no-underline"
             >
               {e}
             </button>

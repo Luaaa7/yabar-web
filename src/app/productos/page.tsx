@@ -21,7 +21,7 @@ export default function Productos() {
         <ul className="contenedor flex gap-6 overflow-x-auto py-4 font-semibold whitespace-nowrap">
           {FAMILIAS.map((f) => (
             <li key={f.id}>
-              <a href={`#${f.id}`} className="inline-block py-2 underline-offset-8 hover:underline">
+              <a href={`#${f.id}`} className="inline-block py-2.5 underline-offset-8 hover:underline">
                 {f.nombre}
               </a>
             </li>

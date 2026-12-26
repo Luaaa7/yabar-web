@@ -22,6 +22,7 @@ export const SEDES: Record<
 
 export const HORARIO = "Lunes a sábado, 7:30 a. m. a 6:30 p. m.";
 export const FACEBOOK = "https://www.facebook.com/yabar.peru";
+export const TIKTOK = "https://www.tiktok.com/@yabar.ferreteria";
 export const URL_SITIO = "https://yabar-web.vercel.app";
 export const ZONAS = ["Nasca", "Marcona", "Lomas", "Acarí", "Bella Unión", "Chala"];
 

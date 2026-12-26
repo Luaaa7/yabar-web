@@ -7,6 +7,7 @@
 @theme {
   --color-white: #fff;
   --color-coral: #f7472f;
+  --color-whatsapp: #128c4b;
   --color-tinta: #16100c;
   --color-tierra: #4a3327;
   --color-humo: #6a5f57;
@@ -268,6 +269,23 @@ dialog.panel::backdrop {
   }
 }
 
+.burbuja-sedes {
+  transform-origin: bottom right;
+  transition: opacity 0.18s, scale 0.18s cubic-bezier(0.16, 1, 0.3, 1), overlay 0.18s allow-discrete, display 0.18s allow-discrete;
+  opacity: 0;
+  scale: 0.92;
+}
+.burbuja-sedes:popover-open {
+  opacity: 1;
+  scale: 1;
+}
+@starting-style {
+  .burbuja-sedes:popover-open {
+    opacity: 0;
+    scale: 0.92;
+  }
+}
+
 .menu-movil {
   animation: bajar 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -287,6 +305,7 @@ dialog.panel::backdrop {
   html {
     scroll-behavior: auto;
   }
+  .burbuja-sedes,
   dialog.panel {
     transition: none;
   }

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { BurbujaWhatsapp } from "@/componentes/BurbujaWhatsapp";
 import { Cabecera } from "@/componentes/Cabecera";
 import { PanelLista } from "@/componentes/PanelLista";
 import { Pie } from "@/componentes/Pie";
@@ -54,6 +55,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </main>
         <Pie />
         <PanelLista />
+        <BurbujaWhatsapp />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(negocio) }} />
       </body>
     </html>

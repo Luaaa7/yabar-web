@@ -77,6 +77,7 @@ export const elegirSede = (sede: SedeId) => guardar({ sede });
 export const elegirEntrega = (entrega: Lista["entrega"]) => guardar({ entrega });
 export const elegirZona = (zona: string) => guardar({ zona });
 export const vaciarLista = () => guardar({ cantidades: {}, otros: [] });
+export const restaurarMateriales = ({ cantidades, otros }: Pick<Lista, "cantidades" | "otros">) => guardar({ cantidades, otros });
 
 export function contar(lista: Lista) {
   return Object.keys(lista.cantidades).length + lista.otros.length;

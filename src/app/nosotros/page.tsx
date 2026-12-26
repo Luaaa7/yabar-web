@@ -17,8 +17,8 @@ export default function Nosotros() {
   return (
     <>
       <Encabezado titulo="Gente que construye">Somos una ferretería de Nasca y Acarí con personal que entiende lo que pide una obra.</Encabezado>
-      <section className="contenedor grid gap-10 py-16 md:grid-cols-[1fr_1.2fr] md:gap-16 md:py-24">
-        <Image src="/fotos/equipo-tienda.jpg" alt="Equipo de Yabar en la puerta de la tienda" width={1000} height={960} sizes="(min-width: 768px) 42vw, 100vw" className="w-full" />
+      <section className="contenedor grid gap-10 py-16 md:grid-cols-[1.2fr_1fr] md:gap-16 md:py-24">
+        <Image src="/fotos/equipo.jpg" alt="Equipo de Yabar en el almacén de la tienda, con su perro" width={1307} height={840} sizes="(min-width: 768px) 52vw, 100vw" className="w-full" />
         <div className="self-center">
           <h2 className="titular text-[clamp(1.9rem,3.6vw,3rem)]">Empezamos en Nasca, y seguimos aquí</h2>
           <div className="mt-6 max-w-prose space-y-5 text-lg text-tierra">

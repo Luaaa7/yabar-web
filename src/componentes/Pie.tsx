@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Icono } from "@/componentes/Icono";
 import { FACEBOOK, HORARIO, SEDES, TIKTOK } from "@/datos/negocio";
 
 export function Pie() {
@@ -9,14 +10,17 @@ export function Pie() {
         <div>
           <Image src="/marca/logo-blanco.png" alt="Yabar" width={737} height={111} className="h-6 w-auto" />
           <p className="mt-5 max-w-xs text-white/75">Materiales de construcción en Nasca y Acarí, con entrega en tu obra.</p>
-          <p className="mt-2 flex gap-6">
-            <a href={FACEBOOK} target="_blank" rel="noopener noreferrer" className="py-2.5 underline underline-offset-4 hover:no-underline">
+          <p className="mt-2 flex flex-wrap gap-x-6">
+            <a href={FACEBOOK} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 py-2.5 underline-offset-4 hover:underline">
+              <Icono nombre="facebook" />
               Facebook
             </a>
-            <a href={TIKTOK} target="_blank" rel="noopener noreferrer" className="py-2.5 underline underline-offset-4 hover:no-underline">
+            <a href={TIKTOK} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 py-2.5 underline-offset-4 hover:underline">
+              <Icono nombre="tiktok" />
               TikTok
             </a>
-            <Link href="/contacto" className="py-2.5 underline underline-offset-4 hover:no-underline">
+            <Link href="/contacto" className="flex items-center gap-2 py-2.5 underline-offset-4 hover:underline">
+              <Icono nombre="contacto" />
               Contacto
             </Link>
           </p>

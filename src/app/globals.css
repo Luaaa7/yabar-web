@@ -11,6 +11,7 @@
   --color-tierra: #4a3327;
   --color-humo: #6a5f57;
   --color-linea: #ddd6d0;
+  --color-borde: #8a7d73;
   --color-polvo: #f4f1ee;
 }
 
@@ -25,6 +26,7 @@
   --color-tierra: #d5c8be;
   --color-humo: #ab9d93;
   --color-linea: #3d322b;
+  --color-borde: #85766b;
   --color-polvo: #221a15;
 }
 
@@ -35,6 +37,7 @@
   --color-tierra: #4a3327;
   --color-humo: #6a5f57;
   --color-linea: #ddd6d0;
+  --color-borde: #8a7d73;
   --color-polvo: #f4f1ee;
 }
 
@@ -68,6 +71,23 @@ body {
 @utility fleje {
   background: #16100c url("/marca/fleje.png") repeat-x center / auto 0.95rem;
   height: 2.75rem;
+}
+
+::selection {
+  background: #16100c;
+  color: #fff;
+}
+
+/* Con la lista o el menú abiertos, la página de atrás no se mueve. */
+@media (max-width: 47.99rem) {
+  html:has(dialog[open], #menu-movil) {
+    overflow: hidden;
+  }
+}
+
+/* En productos hay que dejar sitio también al menú fijo. */
+html:has(#productos) {
+  scroll-padding-top: 9rem;
 }
 
 :focus-visible {
@@ -116,7 +136,22 @@ dialog.panel::backdrop {
   background: rgb(22 16 12 / 0.55);
 }
 
+.menu-movil {
+  animation: bajar 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes bajar {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .menu-movil {
+    animation: none;
+  }
   html {
     scroll-behavior: auto;
   }

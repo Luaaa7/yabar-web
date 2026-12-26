@@ -14,7 +14,7 @@ const SERVICIOS = [
     texto: "Llevamos el material hasta el frente de trabajo, para que tu equipo no pierda tiempo yendo a buscarlo. Coordinamos día y hora contigo.",
     datos: ["Nasca, Marcona, Lomas, Acarí, Bella Unión y Chala", "Conviene para pedidos grandes o seguidos"],
     foto: "/fotos/camion-obra.jpg",
-    alt: "Camión cargado con bolsas de cemento en una obra",
+    alt: "Camión de Yabar cargado con cemento, ladrillo y fierro en una obra",
     mensaje: "Hola Yabar, quisiera cotizar una entrega en obra",
   },
   {
@@ -22,7 +22,7 @@ const SERVICIOS = [
     texto: "Montacargas para las etapas más pesadas de la obra. Lo revisamos antes de cada entrega y te explicamos cómo usarlo.",
     datos: ["Capacidad de 2 a 2.5 toneladas", "Se alquila por hora"],
     foto: "/fotos/patio.jpg",
-    alt: "Patio con fierro, cemento y un montacargas",
+    alt: "Montacargas moviendo cemento en el patio",
     mensaje: "Hola Yabar, quisiera consultar por el alquiler de montacargas",
   },
   {

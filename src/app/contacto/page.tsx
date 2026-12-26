@@ -28,16 +28,16 @@ export default function Contacto() {
               <a href={`tel:+${s.whatsapp}`} className="mt-2 inline-block py-2 text-2xl font-bold tabular-nums hover:underline">
                 {s.telefono}
               </a>
-              <div className="mt-6 flex flex-wrap gap-2">
+              <div className="mt-6 grid max-w-md gap-2 min-[390px]:grid-cols-2 md:flex md:flex-wrap">
                 <a
                   href={enlaceWhatsapp(id, "Hola Yabar, quisiera hacer una consulta")}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-12 items-center bg-tinta px-6 font-semibold text-white hover:bg-tierra"
+                  className="flex h-12 items-center justify-center bg-tinta px-3 md:px-6 whitespace-nowrap font-semibold text-white hover:bg-tierra"
                 >
                   Escribir por WhatsApp
                 </a>
-                <a href={s.mapa} target="_blank" rel="noopener noreferrer" className="flex h-12 items-center border-2 border-tinta px-6 font-semibold hover:bg-tinta hover:text-white">
+                <a href={s.mapa} target="_blank" rel="noopener noreferrer" className="flex h-12 items-center justify-center border-2 border-tinta px-3 md:px-6 whitespace-nowrap font-semibold hover:bg-tinta hover:text-white">
                   Cómo llegar
                 </a>
               </div>

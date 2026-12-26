@@ -7,7 +7,7 @@ import { MARCAS, ZONAS } from "@/datos/negocio";
 const CATEGORIAS = [
   { ancla: "barra-construccion", nombre: "Fierro", texto: "Barras de 4.7 mm a 1 pulgada", foto: "/fotos/rebar-stack.jpg", clase: "md:col-span-7", ajuste: "object-cover object-[50%_80%]" },
   { ancla: "ladrillo", nombre: "Ladrillo", texto: "King Kong, pandereta, techo y pastelero", foto: "/productos/ladrillo-king-kong-18-huecos-lark.webp", clase: "md:col-span-5", ajuste: "object-contain p-8 pb-24" },
-  { ancla: "tubo-agua-fria", nombre: "Tuberías", texto: "Agua fría, agua caliente, desagüe y luz", foto: "/productos/tubo-desague-6-x-5m-pavco.webp", clase: "md:col-span-5", ajuste: "object-cover" },
+  { ancla: "tubo-agua-fria", nombre: "Tuberías", texto: "Agua fría, agua caliente, desagüe y luz", foto: "/productos/tubo-desague-6-x-5m-pavco.webp", clase: "border-2 border-linea md:col-span-5", ajuste: "object-cover" },
   { ancla: "cemento", nombre: "Cemento", texto: "Apu, Sol y Andino", foto: "/fotos/cemento-obra.jpg", clase: "md:col-span-7", ajuste: "object-cover" },
 ];
 

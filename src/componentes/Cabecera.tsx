@@ -3,8 +3,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { BotonTema } from "@/componentes/BotonTema";
+import { HORARIO, SEDES } from "@/datos/negocio";
 import { abrirLista, contar, useLista } from "@/lib/lista";
 
 const ENLACES = [
@@ -18,6 +19,28 @@ export function Cabecera() {
   const ruta = usePathname();
   const [abierto, setAbierto] = useState(false);
   const total = contar(useLista());
+  const botonMenu = useRef<HTMLButtonElement>(null);
+
+  // Con el menú abierto, lo de atrás no recibe foco; Escape cierra y devuelve el foco al botón.
+  useEffect(() => {
+    if (!abierto) return;
+    const fondo = document.querySelectorAll<HTMLElement>("main, footer, [data-barra-lista]");
+    const escritorio = window.matchMedia("(min-width: 48rem)");
+    const cerrar = () => setAbierto(false);
+    const tecla = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      cerrar();
+      botonMenu.current?.focus();
+    };
+    fondo.forEach((e) => (e.inert = true));
+    window.addEventListener("keydown", tecla);
+    escritorio.addEventListener("change", cerrar);
+    return () => {
+      fondo.forEach((e) => (e.inert = false));
+      window.removeEventListener("keydown", tecla);
+      escritorio.removeEventListener("change", cerrar);
+    };
+  }, [abierto]);
 
   return (
     <header className="fijo sticky top-0 z-30 bg-coral text-tinta">
@@ -49,6 +72,7 @@ export function Cabecera() {
           )}
         </button>
         <button
+          ref={botonMenu}
           type="button"
           aria-expanded={abierto}
           aria-controls="menu-movil"
@@ -62,18 +86,35 @@ export function Cabecera() {
         </button>
       </div>
       {abierto && (
-        <nav id="menu-movil" aria-label="Menú" className="contenedor flex flex-col pb-6 md:hidden">
-          {ENLACES.map((e) => (
-            <Link
-              key={e.href}
-              href={e.href}
-              onClick={() => setAbierto(false)}
-              className="titular border-t-2 border-tinta py-4 text-3xl"
-            >
-              {e.texto}
-            </Link>
-          ))}
-        </nav>
+        <div
+          id="menu-movil"
+          className="menu-movil sobre-oscuro absolute inset-x-0 top-full flex h-[calc(100dvh-4.5rem)] flex-col justify-between gap-8 overflow-y-auto overscroll-contain bg-tinta px-5 pt-3 pb-8 text-white md:hidden"
+        >
+          <nav aria-label="Menú">
+            {ENLACES.map((e) => (
+              <Link
+                key={e.href}
+                href={e.href}
+                onClick={() => setAbierto(false)}
+                aria-current={ruta === e.href ? "page" : undefined}
+                className="titular block border-b border-white/25 py-5 text-4xl aria-[current=page]:text-coral"
+              >
+                {e.texto}
+              </Link>
+            ))}
+          </nav>
+          <div>
+            <p className="text-white/75">{HORARIO}</p>
+            <div className="mt-3 grid grid-cols-2 gap-2">
+              {Object.values(SEDES).map((s) => (
+                <a key={s.nombre} href={`tel:+${s.whatsapp}`} className="border-2 border-white/60 px-3 py-2.5 font-semibold">
+                  Llamar a {s.nombre}
+                  <span className="block font-normal text-white/75 tabular-nums">{s.telefono}</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
       )}
     </header>
   );

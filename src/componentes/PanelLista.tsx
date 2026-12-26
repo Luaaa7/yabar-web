@@ -13,14 +13,16 @@ import {
   elegirZona,
   EVENTO_ABRIR,
   quitarOtro,
+  restaurarMateriales,
+  type Lista,
   useLista,
   vaciarLista,
 } from "@/lib/lista";
 import { armarMensaje } from "@/lib/mensaje";
 
-const campo = "mt-1.5 h-12 w-full border-2 border-linea bg-white px-3 focus:border-tinta";
+const campo = "mt-1.5 h-12 w-full border-2 border-borde bg-white px-3 placeholder:text-humo focus:border-tinta";
 const opcion =
-  "flex h-12 cursor-pointer items-center justify-center border-2 border-linea font-semibold has-checked:border-tinta has-checked:bg-tinta has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-tinta";
+  "flex h-12 cursor-pointer items-center justify-center border-2 border-borde font-semibold has-checked:border-tinta has-checked:bg-tinta has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-tinta";
 
 export function PanelLista() {
   const panel = useRef<HTMLDialogElement>(null);
@@ -28,7 +30,9 @@ export function PanelLista() {
   const [nombre, setNombre] = useState("");
   const [nota, setNota] = useState("");
   const [otro, setOtro] = useState("");
+  const [quitado, setQuitado] = useState<{ texto: string; antes: Pick<Lista, "cantidades" | "otros"> } | null>(null);
   const total = contar(lista);
+  const recordar = (texto: string) => setQuitado({ texto, antes: { cantidades: lista.cantidades, otros: lista.otros } });
 
   useEffect(() => {
     const abrir = () => {
@@ -59,6 +63,7 @@ export function PanelLista() {
       {total > 0 && (
         <button
           type="button"
+          data-barra-lista
           onClick={() => panel.current?.showModal()}
           className="fijo sobre-oscuro sticky bottom-0 z-20 flex h-15 w-full cursor-pointer items-center justify-between bg-tinta px-5 text-lg font-semibold text-white md:hidden"
         >
@@ -72,6 +77,7 @@ export function PanelLista() {
         ref={panel}
         aria-labelledby="titulo-lista"
         className="panel bg-white text-tinta"
+        onClose={() => setQuitado(null)}
         onClick={(e) => e.target === e.currentTarget && cerrar()}
       >
         <div className="flex h-full flex-col">
@@ -85,7 +91,25 @@ export function PanelLista() {
             </button>
           </div>
 
-          <div className="flex-1 overflow-y-auto px-6 pb-6">
+          <div role="status">
+            {quitado && (
+              <p className="mx-6 mb-3 flex items-center justify-between gap-4 bg-polvo pl-4">
+                {quitado.texto}
+                <button
+                  type="button"
+                  onClick={() => {
+                    restaurarMateriales(quitado.antes);
+                    setQuitado(null);
+                  }}
+                  className="h-11 shrink-0 cursor-pointer px-4 font-semibold underline underline-offset-4"
+                >
+                  Deshacer
+                </button>
+              </p>
+            )}
+          </div>
+
+          <div className="flex-1 overflow-y-auto overscroll-contain px-6 pb-6">
             {total === 0 ? (
               <div className="border-y border-linea py-8">
                 <p className="text-lg">Todavía no agregas materiales.</p>
@@ -105,13 +129,16 @@ export function PanelLista() {
                         {p.marca}, por {p.unidad[0]}
                       </span>
                     </span>
-                    <Cantidad id={p.id} paso={p.paso} descripcion={`${p.nombre} ${p.medida}`} unidades={p.unidad[1]} />
+                    <Cantidad id={p.id} paso={p.paso} descripcion={`${p.nombre} ${p.medida}`} unidades={p.unidad[1]} alQuitar={() => recordar(`Quitaste ${p.nombre} ${p.medida}.`)} />
                   </li>
                 ))}
                 {lista.otros.map((texto, i) => (
                   <li key={`${texto}-${i}`} className="flex items-center justify-between gap-4 border-b border-linea py-3">
                     <strong className="leading-tight break-words">{texto}</strong>
-                    <button type="button" onClick={() => quitarOtro(i)} className="h-11 shrink-0 cursor-pointer px-2 underline underline-offset-4">
+                    <button type="button" onClick={() => {
+                        recordar(`Quitaste ${texto}.`);
+                        quitarOtro(i);
+                      }} className="h-11 shrink-0 cursor-pointer px-2 underline underline-offset-4">
                       Quitar
                     </button>
                   </li>
@@ -137,7 +164,7 @@ export function PanelLista() {
                   maxLength={120}
                   onChange={(e) => setOtro(e.target.value)}
                   placeholder="1 balde de pintura blanca"
-                  className="h-12 min-w-0 flex-1 border-2 border-r-0 border-linea px-3 focus:border-tinta"
+                  className="h-12 min-w-0 flex-1 border-2 border-r-0 border-borde px-3 placeholder:text-humo focus:border-tinta"
                 />
                 <button type="submit" className="cursor-pointer border-2 border-tinta px-4 font-semibold hover:bg-tinta hover:text-white">
                   Agregar
@@ -195,7 +222,10 @@ export function PanelLista() {
                     className={`${campo} font-normal`}
                   />
                 </label>
-                <button type="button" onClick={vaciarLista} className="mt-5 h-11 cursor-pointer text-humo underline underline-offset-4 hover:text-tinta">
+                <button type="button" onClick={() => {
+                    recordar("Vaciaste tu lista.");
+                    vaciarLista();
+                  }} className="mt-5 h-11 cursor-pointer text-humo underline underline-offset-4 hover:text-tinta">
                   Vaciar lista
                 </button>
               </>

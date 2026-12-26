@@ -41,7 +41,10 @@ export function Buscador() {
           ))}
         </p>
       )}
-      <div aria-live="polite">
+      <p role="status" className="sr-only">
+        {buscando && `${resultados.length} ${resultados.length === 1 ? "resultado" : "resultados"}`}
+      </p>
+      <div>
         {buscando && (
           <div className="max-h-80 overflow-y-auto border-t-2 border-tinta bg-white text-tinta">
             {resultados.length > 0 ? (

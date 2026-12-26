@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--fuente-archivo), system-ui, sans-serif;
+}
+
+@theme {
+  --color-white: #fff;
+  --color-coral: #f7472f;
+  --color-tinta: #16100c;
+  --color-tierra: #4a3327;
+  --color-humo: #6a5f57;
+  --color-linea: #ddd6d0;
+  --color-polvo: #f4f1ee;
+}
+
+/*
+ * Modo oscuro: se invierten los colores base y el resto del sitio los sigue.
+ * Lo que lleva "fijo" (coral, pie, cintas) se ve igual en los dos modos.
+ */
+:root[data-tema="oscuro"] {
+  color-scheme: dark;
+  --color-white: #17110d;
+  --color-tinta: #f6efe9;
+  --color-tierra: #d5c8be;
+  --color-humo: #ab9d93;
+  --color-linea: #3d322b;
+  --color-polvo: #221a15;
+}
+
+.fijo {
+  color-scheme: light;
+  --color-white: #fff;
+  --color-tinta: #16100c;
+  --color-tierra: #4a3327;
+  --color-humo: #6a5f57;
+  --color-linea: #ddd6d0;
+  --color-polvo: #f4f1ee;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  background: var(--color-white);
+  color: var(--color-tinta);
+}
+
+/* La letra ancha y pesada de los afiches de Yabar. */
+@utility titular {
+  font-weight: 850;
+  font-stretch: 125%;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+@utility contenedor {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 80rem;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+/* Fleje: la cinta con que Yabar amarra sus palés. */
+@utility fleje {
+  background: #16100c url("/marca/fleje.png") repeat-x center / auto 0.95rem;
+  height: 2.75rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-tinta);
+  outline-offset: 3px;
+}
+
+.sobre-oscuro :focus-visible {
+  outline-color: #fff;
+}
+
+/* Las fotos de producto y los logos tienen fondo blanco. */
+@utility placa {
+  [data-tema="oscuro"] & {
+    background: #fff;
+    padding: 0.75rem;
+  }
+}
+
+input[type="number"] {
+  appearance: textfield;
+}
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  appearance: none;
+}
+
+dialog.panel {
+  margin: 0 0 0 auto;
+  height: 100dvh;
+  max-height: none;
+  width: min(30rem, 100vw);
+  max-width: none;
+  translate: 100% 0;
+  transition: translate 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), overlay 0.28s allow-discrete, display 0.28s allow-discrete;
+}
+dialog.panel[open] {
+  translate: 0 0;
+}
+@starting-style {
+  dialog.panel[open] {
+    translate: 100% 0;
+  }
+}
+dialog.panel::backdrop {
+  background: rgb(22 16 12 / 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  dialog.panel {
+    transition: none;
+  }
+}

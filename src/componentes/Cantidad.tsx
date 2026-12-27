@@ -1,27 +1,26 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { Presentacion } from "@/datos/catalogo";
 import { ponerCantidad, useLista } from "@/lib/lista";
+import { enMillares } from "@/lib/mensaje";
 
 type Props = {
   id: string;
-  presentaciones: Presentacion[];
   descripcion: string;
-  /** "fila" acomoda la unidad al costado en pantallas anchas; "resumen" deja solo lo necesario para corregir. */
+  unidades: string;
+  /** Opciones del menú "Por mayor". */
+  cantidades: number[];
+  /** Muestra 500 y 1000 como medio millar y un millar. */
+  porMillar?: boolean;
+  /** "fila" pone el menú al costado en pantallas anchas; "resumen" lo oculta. */
   modo?: "fila" | "resumen";
   /** Se llama justo antes de que el producto salga de la lista. */
   alQuitar?: () => void;
 };
 
 /** Botón "Agregar" que se convierte en contador cuando el producto ya está en la lista. */
-export function Cantidad({ id, presentaciones, descripcion, modo, alQuitar }: Props) {
-  const lista = useLista();
-  const cantidad = lista.cantidades[id] ?? 0;
-  const indice = lista.presentacion[id] ?? 0;
-  const actual = presentaciones[indice] ?? presentaciones[0];
-  const { paso, saltos } = actual;
-  const unidades = actual.unidad[1];
+export function Cantidad({ id, descripcion, unidades, cantidades, porMillar, modo, alQuitar }: Props) {
+  const cantidad = useLista().cantidades[id] ?? 0;
   // Lo que se está escribiendo. Permite borrar el número sin que el producto desaparezca.
   const [borrador, setBorrador] = useState<string | null>(null);
   const agregar = useRef<HTMLButtonElement>(null);
@@ -42,20 +41,12 @@ export function Cantidad({ id, presentaciones, descripcion, modo, alQuitar }: Pr
     ponerCantidad(id, nueva);
   };
 
-  const cambiarUnidad = (i: number) => {
-    if (i === indice) return;
-    const nueva = presentaciones[i];
-    // Si se sabe cuántas piezas trae cada una, se convierte: 3000 unidades son 3 millares.
-    const convertida = actual.piezas && nueva.piezas ? Math.ceil((cantidad * actual.piezas) / nueva.piezas) : nueva.paso;
-    ponerCantidad(id, convertida, i);
-  };
-
   if (!enLista) {
     return (
       <button
         ref={agregar}
         type="button"
-        onClick={() => poner(paso)}
+        onClick={() => poner(1)}
         aria-label={`Agregar ${descripcion}`}
         className="h-11 w-36 shrink-0 cursor-pointer border-2 border-tinta font-semibold hover:bg-tinta hover:text-white active:bg-tinta active:text-white"
       >
@@ -64,13 +55,19 @@ export function Cantidad({ id, presentaciones, descripcion, modo, alQuitar }: Pr
     );
   }
 
+  const opcion = (n: number) => {
+    const millares = porMillar ? enMillares(n) : "";
+    const numero = n.toLocaleString("en-US");
+    return millares ? `${millares[0].toUpperCase()}${millares.slice(1)} (${numero})` : `${numero} ${unidades}`;
+  };
+
   return (
-    <div className={`grid w-36 shrink-0 gap-1 ${modo === "fila" && presentaciones.length > 1 ? "lg:w-auto lg:grid-cols-[11rem_9rem]" : ""}`}>
-      <div className="flex h-11 bg-tinta text-white lg:col-start-[-2]">
+    <div className={`w-36 shrink-0 ${modo === "fila" ? "lg:flex lg:w-auto lg:flex-row-reverse lg:gap-6" : ""}`}>
+      <div className="flex h-11 bg-tinta text-white lg:w-36">
         <button
           type="button"
-          onClick={() => poner(cantidad - paso)}
-          aria-label={cantidad > paso ? `Quitar ${paso} de ${descripcion}` : `Sacar ${descripcion} de la lista`}
+          onClick={() => poner(cantidad - 1)}
+          aria-label={cantidad > 1 ? `Quitar 1 de ${descripcion}` : `Sacar ${descripcion} de la lista`}
           className="w-11 shrink-0 cursor-pointer text-xl hover:bg-tierra active:bg-tierra"
         >
           −
@@ -96,42 +93,36 @@ export function Cantidad({ id, presentaciones, descripcion, modo, alQuitar }: Pr
         <button
           ref={sumar}
           type="button"
-          onClick={() => poner(cantidad + paso)}
-          aria-label={`Agregar ${paso} de ${descripcion}`}
+          onClick={() => poner(cantidad + 1)}
+          aria-label={`Agregar 1 de ${descripcion}`}
           className="w-11 shrink-0 cursor-pointer text-xl hover:bg-tierra active:bg-tierra"
         >
           +
         </button>
       </div>
-      {presentaciones.length > 1 && (
-        <div role="group" aria-label={`Unidad de ${descripcion}`} className={`flex ${modo === "fila" ? "lg:row-start-1" : ""}`}>
-          {presentaciones.map((p, i) => (
-            <button
-              key={p.unidad[0]}
-              type="button"
-              aria-pressed={i === indice}
-              onClick={() => cambiarUnidad(i)}
-              className="h-11 flex-1 cursor-pointer border-2 border-borde text-[0.8125rem] font-semibold first-letter:uppercase not-first:-ml-0.5 hover:border-tinta aria-pressed:relative aria-pressed:border-tinta aria-pressed:bg-tinta aria-pressed:text-white"
-            >
-              {p.unidad[1]}
-            </button>
-          ))}
-        </div>
-      )}
-      {modo !== "resumen" && saltos.length > 0 && (
-        <div role="group" aria-label="Sumar por mayor" className="flex gap-1 lg:col-start-[-2]">
-          {saltos.map((s) => (
-            <button
-              key={s}
-              type="button"
-              onClick={() => poner(cantidad + s)}
-              aria-label={`Sumar ${s} ${unidades}, ${descripcion}`}
-              className="h-11 flex-1 cursor-pointer bg-polvo text-sm font-semibold tabular-nums hover:bg-linea active:translate-y-px"
-            >
-              +{s}
-            </button>
-          ))}
-        </div>
+      {modo !== "resumen" && (
+        <label className="relative flex h-11 cursor-pointer items-center gap-2 font-semibold has-focus-visible:outline-3 has-focus-visible:outline-tinta">
+          <span className="underline underline-offset-4">Por mayor</span>
+          <svg viewBox="0 0 12 8" className="w-3" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+            <path d="m1 1 5 5 5-5" />
+          </svg>
+          {/* El menú es el del propio teléfono: cubre la etiqueta, pero no se ve. */}
+          <select
+            value=""
+            onChange={(e) => poner(Number(e.target.value))}
+            aria-label={`Por mayor: cantidad de ${unidades}, ${descripcion}`}
+            className="absolute inset-0 w-full cursor-pointer bg-white text-base text-tinta opacity-0"
+          >
+            <option value="" disabled>
+              Elige la cantidad
+            </option>
+            {cantidades.map((n) => (
+              <option key={n} value={n}>
+                {opcion(n)}
+              </option>
+            ))}
+          </select>
+        </label>
       )}
     </div>
   );

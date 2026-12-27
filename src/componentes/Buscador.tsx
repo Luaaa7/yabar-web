@@ -57,7 +57,7 @@ export function Buscador() {
                       </strong>
                       <span className="text-sm text-humo">{p.marca}</span>
                     </span>
-                    <Cantidad id={p.id} presentaciones={p.presentaciones} descripcion={`${p.nombre} ${p.medida}`} />
+                    <Cantidad id={p.id} unidades={p.unidad[1]} cantidades={p.cantidades} porMillar={p.porMillar} descripcion={`${p.nombre} ${p.medida}`} />
                   </li>
                 ))}
               </ul>

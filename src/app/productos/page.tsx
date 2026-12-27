@@ -17,7 +17,7 @@ export default function Productos() {
   return (
     <>
       <Encabezado titulo="Elige medida y cantidad">
-        Agrega todo lo que necesitas y envíalo junto por WhatsApp. ¿Es por mayor? Escribe la cantidad, o pide por tonelada o por millar.
+        Agrega todo lo que necesitas y envíalo junto por WhatsApp. ¿Es por mayor? Escribe la cantidad o elígela en el menú “Por mayor”.
       </Encabezado>
 
       <NavProductos secciones={FAMILIAS.map(({ id, nombre }) => ({ id, nombre }))} />
@@ -39,7 +39,7 @@ export default function Productos() {
                     {f.nombre}
                   </h2>
                   <p className="mt-3 max-w-md text-lg text-tierra">
-                    <strong className="text-tinta">{f.marca}.</strong> {f.uso} Se pide por {f.presentaciones.map((p) => p.unidad[0]).join(" o ")}.
+                    <strong className="text-tinta">{f.marca}.</strong> {f.uso} Se pide por {f.unidad[0]}{f.porMillar && ", medio millar o millar"}.
                   </p>
                   {!conFotos && (
                     <Image src={f.foto} alt={`${f.nombre} ${f.marca}`} width={800} height={600} sizes="(min-width: 768px) 40vw, 100vw" className="placa mt-5 h-44 w-full object-contain object-left md:h-80" />
@@ -54,7 +54,7 @@ export default function Productos() {
                         <h3 className="mt-4 text-lg leading-tight font-bold">{m.medida}</h3>
                         {m.nota && <p className="mt-1 text-tierra">{m.nota}</p>}
                         <div className="mt-auto pt-3">
-                          <Cantidad id={m.id} presentaciones={f.presentaciones} descripcion={`${f.nombre} ${m.medida}`} />
+                          <Cantidad id={m.id} unidades={f.unidad[1]} cantidades={f.cantidades} porMillar={f.porMillar} descripcion={`${f.nombre} ${m.medida}`} />
                         </div>
                       </li>
                     ))}
@@ -67,7 +67,7 @@ export default function Productos() {
                           {m.medida}
                           {m.detalle && <span className="ml-3 text-base font-medium tracking-normal text-humo [font-stretch:100%]">{m.detalle}</span>}
                         </span>
-                        <Cantidad modo="fila" id={m.id} presentaciones={f.presentaciones} descripcion={`${f.nombre} ${m.medida}`} />
+                        <Cantidad modo="fila" id={m.id} unidades={f.unidad[1]} cantidades={f.cantidades} porMillar={f.porMillar} descripcion={`${f.nombre} ${m.medida}`} />
                       </li>
                     ))}
                   </ul>

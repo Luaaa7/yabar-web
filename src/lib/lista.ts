@@ -5,8 +5,6 @@ import type { SedeId } from "@/datos/negocio";
 
 export type Lista = {
   cantidades: Record<string, number>;
-  /** En qué unidad se pide cada producto (posición en sus presentaciones). Si falta, es la primera. */
-  presentacion: Record<string, number>;
   otros: string[];
   sede: SedeId;
   entrega: "obra" | "tienda";
@@ -14,7 +12,7 @@ export type Lista = {
 };
 
 const CLAVE = "yabar-lista";
-const VACIA: Lista = { cantidades: {}, presentacion: {}, otros: [], sede: "nasca", entrega: "obra", zona: "Nasca" };
+const VACIA: Lista = { cantidades: {}, otros: [], sede: "nasca", entrega: "obra", zona: "Nasca" };
 const MAXIMO = 99999;
 
 let estado: Lista | null = null;
@@ -58,15 +56,12 @@ export function useLista() {
   return useSyncExternalStore(suscribir, leer, () => VACIA);
 }
 
-export function ponerCantidad(id: string, cantidad: number, indice = leer().presentacion[id] ?? 0) {
+export function ponerCantidad(id: string, cantidad: number) {
   const cantidades = { ...leer().cantidades };
-  const presentacion = { ...leer().presentacion, [id]: indice };
   const limpia = Math.min(MAXIMO, Math.max(0, Math.floor(cantidad) || 0));
-  if (limpia === 0) {
-    delete cantidades[id];
-    delete presentacion[id];
-  } else cantidades[id] = limpia;
-  guardar({ cantidades, presentacion });
+  if (limpia === 0) delete cantidades[id];
+  else cantidades[id] = limpia;
+  guardar({ cantidades });
 }
 
 export function agregarOtro(texto: string) {
@@ -81,9 +76,9 @@ export function quitarOtro(indice: number) {
 export const elegirSede = (sede: SedeId) => guardar({ sede });
 export const elegirEntrega = (entrega: Lista["entrega"]) => guardar({ entrega });
 export const elegirZona = (zona: string) => guardar({ zona });
-export const vaciarLista = () => guardar({ cantidades: {}, presentacion: {}, otros: [] });
-export type Materiales = Pick<Lista, "cantidades" | "presentacion" | "otros">;
-export const restaurarMateriales = ({ cantidades, presentacion, otros }: Materiales) => guardar({ cantidades, presentacion, otros });
+export const vaciarLista = () => guardar({ cantidades: {}, otros: [] });
+export type Materiales = Pick<Lista, "cantidades" | "otros">;
+export const restaurarMateriales = ({ cantidades, otros }: Materiales) => guardar({ cantidades, otros });
 
 export function contar(lista: Lista) {
   return Object.keys(lista.cantidades).length + lista.otros.length;

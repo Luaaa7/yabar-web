@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Cantidad } from "@/componentes/Cantidad";
-import { type Producto, PRODUCTO_POR_ID } from "@/datos/catalogo";
+import { PRODUCTO_POR_ID } from "@/datos/catalogo";
 import { enlaceWhatsapp, SEDES, type SedeId, ZONAS } from "@/datos/negocio";
 import {
   agregarOtro,
@@ -18,7 +18,7 @@ import {
   useLista,
   vaciarLista,
 } from "@/lib/lista";
-import { armarMensaje, cantidadConUnidad } from "@/lib/mensaje";
+import { armarMensaje, describirCantidad } from "@/lib/mensaje";
 
 const campo = "mt-1.5 h-12 w-full border-2 border-borde bg-white px-3 placeholder:text-humo focus:border-tinta";
 const opcion =
@@ -32,7 +32,7 @@ export function PanelLista() {
   const [otro, setOtro] = useState("");
   const [quitado, setQuitado] = useState<{ texto: string; antes: Materiales } | null>(null);
   const total = contar(lista);
-  const recordar = (texto: string) => setQuitado({ texto, antes: { cantidades: lista.cantidades, presentacion: lista.presentacion, otros: lista.otros } });
+  const recordar = (texto: string) => setQuitado({ texto, antes: { cantidades: lista.cantidades, otros: lista.otros } });
 
   useEffect(() => {
     const abrir = () => {
@@ -44,12 +44,12 @@ export function PanelLista() {
 
   const cerrar = () => panel.current?.close();
   const productos = Object.keys(lista.cantidades).flatMap((id) => PRODUCTO_POR_ID.get(id) ?? []);
-  const unidadDe = (p: Producto) => (p.presentaciones[lista.presentacion[p.id] ?? 0] ?? p.presentaciones[0]).unidad;
   const mensaje = armarMensaje({
     sede: SEDES[lista.sede].nombre,
     lineas: productos.map((p) => ({
       cantidad: lista.cantidades[p.id],
-      unidad: unidadDe(p),
+      unidad: p.unidad,
+      porMillar: p.porMillar,
       nombre: `${p.nombre} ${p.medida} (${p.marca})`,
     })),
     otros: lista.otros,
@@ -127,10 +127,10 @@ export function PanelLista() {
                         {p.nombre} {p.medida}
                       </strong>
                       <span className="text-sm text-humo">
-                        {p.marca}, {cantidadConUnidad(lista.cantidades[p.id], unidadDe(p))}
+                        {p.marca}, {describirCantidad({ cantidad: lista.cantidades[p.id], unidad: p.unidad, porMillar: p.porMillar })}
                       </span>
                     </span>
-                    <Cantidad modo="resumen" id={p.id} presentaciones={p.presentaciones} descripcion={`${p.nombre} ${p.medida}`} alQuitar={() => recordar(`Quitaste ${p.nombre} ${p.medida}.`)} />
+                    <Cantidad modo="resumen" id={p.id} unidades={p.unidad[1]} cantidades={p.cantidades} porMillar={p.porMillar} descripcion={`${p.nombre} ${p.medida}`} alQuitar={() => recordar(`Quitaste ${p.nombre} ${p.medida}.`)} />
                   </li>
                 ))}
                 {lista.otros.map((texto, i) => (

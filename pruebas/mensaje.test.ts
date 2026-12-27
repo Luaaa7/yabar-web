@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { buscar, PRODUCTOS } from "../src/datos/catalogo.ts";
-import { armarMensaje } from "../src/lib/mensaje.ts";
+import { armarMensaje, enMillares } from "../src/lib/mensaje.ts";
 
 const base = { sede: "Nasca", lineas: [], otros: [], entrega: "tienda" as const, zona: "", nombre: "", nota: "" };
 
@@ -45,4 +45,11 @@ test("la búsqueda ignora tildes y entiende sinónimos", () => {
 
 test("no hay productos repetidos", () => {
   assert.equal(new Set(PRODUCTOS.map((p) => p.id)).size, PRODUCTOS.length);
+});
+
+test("los millares se escriben como los pide el cliente", () => {
+  assert.deepEqual([500, 1000, 1500, 2000, 12500, 750, 100].map(enMillares), ["medio millar", "1 millar", "1 millar y medio", "2 millares", "12 millares y medio", "", ""]);
+  const linea = (porMillar: boolean) => armarMensaje({ ...base, lineas: [{ cantidad: 500, unidad: ["bolsa", "bolsas"], nombre: "X", porMillar }] });
+  assert.match(linea(true), /- 500 bolsas \(medio millar\): X/);
+  assert.match(linea(false), /- 500 bolsas: X/);
 });

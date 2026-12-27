@@ -85,7 +85,7 @@ export default function Productos() {
             </p>
             <BotonLista className="mt-6 h-12 cursor-pointer bg-tinta px-6 font-semibold text-white hover:bg-tierra">Escribir un material</BotonLista>
           </div>
-          <Image src="/fotos/selladores.jpg" alt="Sellador, impermeabilizante Sika y rollo de plástico negro" width={1300} height={794} sizes="(min-width: 768px) 40vw, 100vw" className="w-full md:h-80 md:object-cover" />
+          <Image src="/fotos/selladores.jpg" alt="Sellador, impermeabilizante Sika y rollo de plástico negro" width={1300} height={794} sizes="(min-width: 768px) 40vw, 100vw" className="w-full lg:h-80 lg:object-cover" />
         </section>
       </div>
 

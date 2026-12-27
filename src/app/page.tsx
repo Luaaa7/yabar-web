@@ -31,9 +31,9 @@ export default function Inicio() {
   return (
     <>
       <section className="fijo overflow-hidden bg-coral text-tinta">
-        <div className="contenedor grid md:grid-cols-[1.25fr_1fr]">
+        <div className="contenedor grid md:grid-cols-[1.25fr_1fr] md:gap-8 lg:gap-12">
           <div className="relative z-10 pt-10 pb-12 md:pt-16 md:pb-20">
-            <h1 className="titular text-[clamp(2.35rem,5.3vw,4.75rem)]">No vendemos materiales, construimos contigo.</h1>
+            <h1 className="titular text-[clamp(2.35rem,5.3vw,4.75rem)] max-[359px]:text-[2.1rem]">No vendemos materiales, construimos contigo.</h1>
             <p className="mt-5 max-w-xl text-lg md:text-xl">
               Productos de construcción. Llevamos todo tu material a sitios donde otros no pueden, al mejor precio.
             </p>

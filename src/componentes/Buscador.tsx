@@ -23,7 +23,7 @@ export function Buscador() {
         autoComplete="off"
         value={consulta}
         onChange={(e) => setConsulta(e.target.value)}
-        placeholder="Escribe un material o una medida"
+        placeholder="Escribe material o medida"
         className="mt-3 h-16 w-full bg-white px-5 text-lg text-tinta placeholder:text-humo"
       />
       {!buscando && (
@@ -57,7 +57,7 @@ export function Buscador() {
                       </strong>
                       <span className="text-sm text-humo">{p.marca}</span>
                     </span>
-                    <Cantidad id={p.id} unidades={p.unidad[1]} cantidades={p.cantidades} porMillar={p.porMillar} descripcion={`${p.nombre} ${p.medida}`} />
+                    <Cantidad modo="columna" id={p.id} unidades={p.unidad[1]} cantidades={p.cantidades} porMillar={p.porMillar} descripcion={`${p.nombre} ${p.medida}`} />
                   </li>
                 ))}
               </ul>

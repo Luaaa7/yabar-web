@@ -12,8 +12,8 @@ type Props = {
   cantidades: number[];
   /** Muestra 500 y 1000 como medio millar y un millar. */
   porMillar?: boolean;
-  /** "fila" pone el menú al costado en pantallas anchas; "resumen" lo oculta. */
-  modo?: "fila" | "resumen";
+  /** "fila" pone el menú al costado en pantallas anchas; "columna" lo deja debajo y "resumen" lo oculta. */
+  modo?: "fila" | "columna" | "resumen";
   /** Se llama justo antes de que el producto salga de la lista. */
   alQuitar?: () => void;
 };
@@ -41,6 +41,9 @@ export function Cantidad({ id, descripcion, unidades, cantidades, porMillar, mod
     ponerCantidad(id, nueva);
   };
 
+  // En las tarjetas se achica con la columna; en las filas mantiene su ancho.
+  const ancho = modo ? "w-36" : "w-full max-w-36";
+
   if (!enLista) {
     return (
       <button
@@ -48,7 +51,7 @@ export function Cantidad({ id, descripcion, unidades, cantidades, porMillar, mod
         type="button"
         onClick={() => poner(1)}
         aria-label={`Agregar ${descripcion}`}
-        className="h-11 w-36 shrink-0 cursor-pointer border-2 border-tinta font-semibold hover:bg-tinta hover:text-white active:bg-tinta active:text-white"
+        className={`h-11 ${ancho} shrink-0 cursor-pointer border-2 border-tinta font-semibold hover:bg-tinta hover:text-white active:bg-tinta active:text-white`}
       >
         Agregar
       </button>
@@ -62,7 +65,7 @@ export function Cantidad({ id, descripcion, unidades, cantidades, porMillar, mod
   };
 
   return (
-    <div className={`w-36 shrink-0 ${modo === "fila" ? "lg:flex lg:w-auto lg:flex-row-reverse lg:gap-6" : ""}`}>
+    <div className={`${ancho} shrink-0 ${modo === "fila" ? "lg:flex lg:w-auto lg:flex-row-reverse lg:gap-6" : ""}`}>
       <div className="flex h-11 bg-tinta text-white lg:w-36">
         <button
           type="button"

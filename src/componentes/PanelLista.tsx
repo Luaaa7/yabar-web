@@ -66,7 +66,7 @@ export function PanelLista() {
           type="button"
           data-barra-lista
           onClick={() => panel.current?.showModal()}
-          className="fijo sobre-oscuro sticky bottom-0 z-20 flex h-15 w-full cursor-pointer items-center justify-between bg-tinta px-5 text-lg font-semibold text-white md:hidden"
+          className="fijo sobre-oscuro sticky bottom-0 z-20 flex h-15 w-full cursor-pointer items-center justify-between border-t-2 border-coral bg-tinta px-5 text-lg font-semibold text-white md:hidden"
         >
           <span>
             {total} {total === 1 ? "material" : "materiales"}

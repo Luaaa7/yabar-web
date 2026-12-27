@@ -31,7 +31,7 @@ export default function Contacto() {
               <a href={`tel:+${s.whatsapp}`} className="mt-2 inline-block py-2 text-2xl font-bold tabular-nums hover:underline">
                 {s.telefono}
               </a>
-              <div className="mt-6 grid max-w-md gap-2 min-[390px]:grid-cols-2 md:flex md:flex-wrap">
+              <div className="mt-6 grid max-w-md gap-2 min-[440px]:grid-cols-2 md:flex md:flex-wrap">
                 <a
                   href={enlaceWhatsapp(id, "Hola Yabar, quisiera hacer una consulta")}
                   target="_blank"

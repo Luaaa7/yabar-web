@@ -64,7 +64,7 @@ export function Cabecera() {
         <button
           type="button"
           onClick={abrirLista}
-          className="flex h-11 cursor-pointer shrink-0 items-center gap-2 bg-tinta px-3 whitespace-nowrap sm:px-4 font-semibold text-white hover:bg-tierra"
+          className="flex h-11 cursor-pointer shrink-0 items-center gap-2 bg-tinta px-3 whitespace-nowrap max-[359px]:gap-1.5 max-[359px]:px-2 sm:px-4 font-semibold text-white hover:bg-tierra"
         >
           Mi lista
           {total > 0 && (

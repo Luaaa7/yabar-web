@@ -24,7 +24,7 @@ export const FAMILIAS: Familia[] = [
     marca: "Aceros Arequipa",
     uso: "Columnas, vigas, zapatas y estribos. Todas miden 9 m.",
     unidad: ["varilla", "varillas"],
-    cantidades: [10, 50, 100, 500, 1000, 1500, 2000, 3000, 5000],
+    cantidades: [50, 100, 500, 1000, 2000, 3000],
     porMillar: true,
     foto: "/productos/barra-de-construccion-1-2-x9m-aceros-arequipa.webp",
     medidas: [
@@ -61,7 +61,7 @@ export const FAMILIAS: Familia[] = [
     marca: "Lark",
     uso: "Para muros, tabiques, techos aligerados y acabado de azoteas.",
     unidad: ["unidad", "unidades"],
-    cantidades: [10, 50, 100, 500, 1000, 1500, 2000, 3000, 5000],
+    cantidades: [50, 100, 500, 1000, 2000, 3000],
     porMillar: true,
     foto: "/productos/ladrillo-king-kong-18-huecos-lark.webp",
     medidas: [

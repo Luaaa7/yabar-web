@@ -272,6 +272,46 @@ dialog.panel::backdrop {
   }
 }
 
+/* Menú "Por mayor". Donde el navegador no permite diseñarlo, queda el del sistema. */
+@supports (appearance: base-select) {
+  .menu-cantidad,
+  .menu-cantidad::picker(select) {
+    appearance: base-select;
+  }
+  .menu-cantidad::picker(select) {
+    position-area: block-end span-inline-start;
+    position-try-fallbacks: flip-inline, flip-block, flip-block flip-inline;
+    width: 15rem;
+    margin-block: 0.25rem;
+    padding: 0;
+    border: 2px solid var(--color-tinta);
+    border-radius: 0;
+    background: var(--color-white);
+    color: var(--color-tinta);
+    box-shadow: 0 8px 30px rgb(22 16 12 / 0.35);
+  }
+  .menu-cantidad option {
+    min-height: 2.75rem;
+    padding-inline: 1rem;
+    font-weight: 600;
+    outline: none;
+  }
+  .menu-cantidad option[hidden] {
+    display: none;
+  }
+  .menu-cantidad option + option:not(:nth-child(2)) {
+    border-top: 1px solid var(--color-linea);
+  }
+  .menu-cantidad option::checkmark {
+    display: none;
+  }
+  .menu-cantidad option:hover,
+  .menu-cantidad:not(:has(option:hover)) option:focus-visible {
+    background: var(--color-tinta);
+    color: var(--color-white);
+  }
+}
+
 .burbuja-sedes {
   transform-origin: bottom right;
   transition: opacity 0.18s, scale 0.18s cubic-bezier(0.16, 1, 0.3, 1), overlay 0.18s allow-discrete, display 0.18s allow-discrete;

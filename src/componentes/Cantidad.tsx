@@ -101,19 +101,19 @@ export function Cantidad({ id, descripcion, unidades, cantidades, porMillar, mod
         </button>
       </div>
       {modo !== "resumen" && (
-        <label className="relative flex h-11 cursor-pointer items-center gap-2 font-semibold has-focus-visible:outline-3 has-focus-visible:outline-tinta">
+        <label className="relative flex h-11 cursor-pointer items-center gap-2 font-semibold has-focus-visible:outline-3 has-focus-visible:outline-tinta has-[select:open]:outline-none [&:has(select:open)>svg]:rotate-180">
           <span className="underline underline-offset-4">Por mayor</span>
           <svg viewBox="0 0 12 8" className="w-3" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
             <path d="m1 1 5 5 5-5" />
           </svg>
-          {/* El menú es el del propio teléfono: cubre la etiqueta, pero no se ve. */}
+          {/* El select cubre la etiqueta sin verse. Su menú se diseña en globals.css (.menu-cantidad). */}
           <select
             value=""
             onChange={(e) => poner(Number(e.target.value))}
             aria-label={`Por mayor: cantidad de ${unidades}, ${descripcion}`}
-            className="absolute inset-0 w-full cursor-pointer bg-white text-base text-tinta opacity-0"
+            className="menu-cantidad absolute inset-0 h-full w-full cursor-pointer bg-white text-base text-tinta opacity-0"
           >
-            <option value="" disabled>
+            <option value="" disabled hidden>
               Elige la cantidad
             </option>
             {cantidades.map((n) => (

@@ -1,17 +1,25 @@
 export type Medida = { id: string; medida: string; detalle?: string; nota?: string; foto?: string };
 
+/** Una forma de pedir el producto: por varilla, por tonelada, por millar… */
+export type Presentacion = {
+  /** Singular y plural. */
+  unidad: [string, string];
+  /** Cuánto sube o baja la cantidad con cada toque. También es la cantidad inicial. */
+  paso: number;
+  /** Botones para sumar de golpe. Vacío si las cantidades son chicas. */
+  saltos: number[];
+  /** Cuántas piezas trae. Solo se pone si es exacto; así se convierte al cambiar de unidad. */
+  piezas?: number;
+};
+
 export type Familia = {
   id: string;
   categoria: "Fierro" | "Cemento" | "Ladrillo" | "Tubería";
   nombre: string;
   marca: string;
   uso: string;
-  /** Singular y plural de la unidad en que se pide. */
-  unidad: [string, string];
-  /** Cuánto sube o baja la cantidad con cada toque. */
-  paso: number;
-  /** Botones para sumar de golpe en pedidos por mayor. */
-  saltos: number[];
+  /** La primera es la que sale al agregar. */
+  presentaciones: Presentacion[];
   foto: string;
   medidas: Medida[];
 };
@@ -23,9 +31,10 @@ export const FAMILIAS: Familia[] = [
     nombre: "Barra de construcción",
     marca: "Aceros Arequipa",
     uso: "Columnas, vigas, zapatas y estribos. Todas miden 9 m.",
-    unidad: ["varilla", "varillas"],
-    paso: 1,
-    saltos: [10, 50, 100],
+    presentaciones: [
+      { unidad: ["varilla", "varillas"], paso: 1, saltos: [10, 50, 100], piezas: 1 },
+      { unidad: ["tonelada", "toneladas"], paso: 1, saltos: [] },
+    ],
     foto: "/productos/barra-de-construccion-1-2-x9m-aceros-arequipa.webp",
     medidas: [
       { id: "barra-4-7mm", medida: "4.7 mm" },
@@ -45,9 +54,9 @@ export const FAMILIAS: Familia[] = [
     nombre: "Cemento",
     marca: "Unacem",
     uso: "Apu, Sol y Andino.",
-    unidad: ["bolsa", "bolsas"],
-    paso: 1,
-    saltos: [10, 50, 100],
+    presentaciones: [
+      { unidad: ["bolsa", "bolsas"], paso: 1, saltos: [10, 50, 100], piezas: 1 },
+    ],
     foto: "/productos/cemento-sol.webp",
     medidas: [
       { id: "cemento-apu", medida: "Apu", nota: "Trabajabilidad y buena resistencia.", foto: "/productos/cemento-apu.webp" },
@@ -61,9 +70,10 @@ export const FAMILIAS: Familia[] = [
     nombre: "Ladrillo",
     marca: "Lark",
     uso: "Para muros, tabiques, techos aligerados y acabado de azoteas.",
-    unidad: ["unidad", "unidades"],
-    paso: 100,
-    saltos: [500, 1000],
+    presentaciones: [
+      { unidad: ["unidad", "unidades"], paso: 100, saltos: [500, 1000], piezas: 1 },
+      { unidad: ["millar", "millares"], paso: 1, saltos: [], piezas: 1000 },
+    ],
     foto: "/productos/ladrillo-king-kong-18-huecos-lark.webp",
     medidas: [
       { id: "ladrillo-king-kong", medida: "King Kong 18 huecos", foto: "/productos/ladrillo-king-kong-18-huecos-lark.webp" },
@@ -81,9 +91,9 @@ export const FAMILIAS: Familia[] = [
     nombre: "Tubo para agua fría",
     marca: "Pavco",
     uso: "Clase 10, con rosca. Tubos de 5 m.",
-    unidad: ["tubo", "tubos"],
-    paso: 1,
-    saltos: [10, 50, 100],
+    presentaciones: [
+      { unidad: ["tubo", "tubos"], paso: 1, saltos: [10, 50, 100], piezas: 1 },
+    ],
     foto: "/productos/tubo-1-x5m-c10-pavco.webp",
     medidas: [
       { id: "agua-1-2", medida: '1/2"' },
@@ -99,9 +109,9 @@ export const FAMILIAS: Familia[] = [
     nombre: "Tubo para agua caliente",
     marca: "Pavco",
     uso: "CPVC. Tubos de 5 m.",
-    unidad: ["tubo", "tubos"],
-    paso: 1,
-    saltos: [10, 50, 100],
+    presentaciones: [
+      { unidad: ["tubo", "tubos"], paso: 1, saltos: [10, 50, 100], piezas: 1 },
+    ],
     foto: "/productos/tubo-cpvc-3-4-x5m-pavco.webp",
     medidas: [
       { id: "cpvc-1-2", medida: '1/2"' },
@@ -114,9 +124,9 @@ export const FAMILIAS: Familia[] = [
     nombre: "Tubo de desagüe",
     marca: "Pavco",
     uso: "PVC, clase liviana.",
-    unidad: ["tubo", "tubos"],
-    paso: 1,
-    saltos: [10, 50, 100],
+    presentaciones: [
+      { unidad: ["tubo", "tubos"], paso: 1, saltos: [10, 50, 100], piezas: 1 },
+    ],
     foto: "/productos/tubo-desague-4-x3m-pavco.webp",
     medidas: [
       { id: "desague-2", medida: '2"', detalle: "3 m" },
@@ -131,9 +141,9 @@ export const FAMILIAS: Familia[] = [
     nombre: "Tubo para luz",
     marca: "Pavco",
     uso: "PVC SEL para instalaciones eléctricas. Tubos de 3 m.",
-    unidad: ["tubo", "tubos"],
-    paso: 1,
-    saltos: [10, 50, 100],
+    presentaciones: [
+      { unidad: ["tubo", "tubos"], paso: 1, saltos: [10, 50, 100], piezas: 1 },
+    ],
     foto: "/productos/tubo-luz-sel-1x3m-pavco.webp",
     medidas: [
       { id: "luz-3-4", medida: '3/4"' },
@@ -149,9 +159,7 @@ export type Producto = {
   medida: string;
   marca: string;
   categoria: Familia["categoria"];
-  unidad: [string, string];
-  paso: number;
-  saltos: number[];
+  presentaciones: Presentacion[];
   foto: string;
 };
 
@@ -162,9 +170,7 @@ export const PRODUCTOS: Producto[] = FAMILIAS.flatMap((f) =>
     medida: m.detalle ? `${m.medida} x ${m.detalle}` : m.medida,
     marca: f.marca,
     categoria: f.categoria,
-    unidad: f.unidad,
-    paso: f.paso,
-    saltos: f.saltos,
+    presentaciones: f.presentaciones,
     foto: m.foto ?? f.foto,
   })),
 );

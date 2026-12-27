@@ -129,7 +129,7 @@ export function PanelLista() {
                         {p.marca}, por {p.unidad[0]}
                       </span>
                     </span>
-                    <Cantidad id={p.id} paso={p.paso} descripcion={`${p.nombre} ${p.medida}`} unidades={p.unidad[1]} alQuitar={() => recordar(`Quitaste ${p.nombre} ${p.medida}.`)} />
+                    <Cantidad id={p.id} paso={p.paso} saltos={p.saltos} descripcion={`${p.nombre} ${p.medida}`} unidades={p.unidad[1]} alQuitar={() => recordar(`Quitaste ${p.nombre} ${p.medida}.`)} />
                   </li>
                 ))}
                 {lista.otros.map((texto, i) => (

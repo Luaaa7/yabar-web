@@ -10,6 +10,7 @@ export const metadata: Metadata = {
 
 const PREGUNTAS = [
   { p: "¿Hacen entregas en obra?", r: "Sí, realizamos entrega directa de materiales en tu obra en Nasca, Marcona, Lomas, Acarí, Bella Unión y Chala. Si tu obra queda en otro lugar, consúltanos." },
+  { p: "¿Por qué no veo los precios en la web?", r: "Te los damos por WhatsApp, actualizados y según lo que pidas. Envía tu lista y te respondemos con el precio y la disponibilidad. Cotizar no te obliga a comprar." },
   { p: "¿Cómo cotizo un producto?", r: "Arma tu lista en la página de productos y envíala por WhatsApp. También puedes escribirnos e indicarnos qué necesitas, las cantidades y la fecha. Te respondemos rápido con precio y disponibilidad." },
   { p: "¿Alquilan maquinaria?", r: "Sí, alquiler por hora para tu proyecto. Tenemos montacargas de 2 a 2.5 toneladas. Consulta disponibilidad y tarifas por WhatsApp." },
   { p: "¿Cuál es su horario de atención?", r: HORARIO },

@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Cierre, Encabezado } from "@/componentes/Bloques";
 import { BotonLista } from "@/componentes/BotonLista";
 import { Cantidad } from "@/componentes/Cantidad";
+import { Icono } from "@/componentes/Icono";
 import { NavProductos } from "@/componentes/NavProductos";
 import { FAMILIAS } from "@/datos/catalogo";
 
@@ -22,6 +23,12 @@ export default function Productos() {
       <NavProductos secciones={FAMILIAS.map(({ id, nombre }) => ({ id, nombre }))} />
 
       <div id="productos" className="contenedor">
+        <p className="mt-6 flex items-start gap-4 bg-polvo p-4 text-lg md:mt-10 md:items-center md:p-5">
+          <Icono nombre="whatsapp" className="mt-0.5 size-8 text-whatsapp-texto md:mt-0" />
+          <span>
+            <strong>El precio te lo damos por WhatsApp.</strong> Arma tu lista, envíala y te respondemos con el precio actualizado y la disponibilidad.
+          </span>
+        </p>
         {FAMILIAS.map((f) => {
           const conFotos = f.medidas.some((m) => m.foto);
           return (

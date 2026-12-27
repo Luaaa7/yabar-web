@@ -241,9 +241,9 @@ export function PanelLista() {
                 rel="noopener noreferrer"
                 className="fijo flex h-14 items-center justify-center bg-coral text-lg font-bold text-tinta hover:bg-tinta hover:text-white"
               >
-                Enviar lista por WhatsApp
+                Pedir precio por WhatsApp
               </a>
-              <p className="mt-2 text-center text-sm text-humo">Te respondemos con precio y disponibilidad.</p>
+              <p className="mt-2 text-center text-sm text-humo">Te respondemos ahí con el precio de tu lista. Cotizar no te obliga a comprar.</p>
             </div>
           )}
         </div>

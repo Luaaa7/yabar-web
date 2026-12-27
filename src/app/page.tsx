@@ -3,8 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { Promocion } from "@/componentes/Avisos";
 import { Cierre } from "@/componentes/Bloques";
-import { Buscador } from "@/componentes/Buscador";
 import { Opiniones } from "@/componentes/Opiniones";
+import { Portada } from "@/componentes/Portada";
 import { MARCAS, REPARTO } from "@/datos/negocio";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -32,31 +32,7 @@ const RAZONES = [
 export default function Inicio() {
   return (
     <>
-      <section className="fijo overflow-hidden bg-coral text-tinta">
-        <div className="contenedor grid md:grid-cols-[1.25fr_1fr] md:gap-8 lg:gap-12">
-          <div className="relative z-10 pt-10 pb-12 md:pt-16 md:pb-20">
-            <h1 className="titular text-[clamp(2.35rem,5.3vw,4.75rem)] max-[359px]:text-[2.1rem]">No vendemos materiales, construimos contigo.</h1>
-            <p className="mt-5 max-w-xl text-lg md:text-xl">
-              Productos de construcción. Llevamos todo tu material a sitios donde otros no pueden, al mejor precio.
-            </p>
-            <div className="mt-7 max-w-xl md:mt-10">
-              <Buscador />
-            </div>
-          </div>
-          <div className="entra-foto relative -mx-[clamp(1.25rem,4vw,3rem)] h-96 md:mr-[calc(-1*(clamp(1.25rem,4vw,3rem)+max(100vw-80rem,0rem)/2))] md:ml-0 md:h-auto">
-            <Image
-              src="/fotos/hero-obrero.jpg"
-              alt="Maestro de obra con casco amarillo y chaleco de Yabar"
-              fill
-              preload
-              loading="eager"
-              fetchPriority="high"
-              sizes="(min-width: 768px) 45vw, 100vw"
-              className="object-cover object-[60%_30%]"
-            />
-          </div>
-        </div>
-      </section>
+      <Portada />
       <Promocion />
       <div className="fleje" aria-hidden="true" />
 

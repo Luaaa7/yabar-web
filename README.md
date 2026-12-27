@@ -6,8 +6,9 @@ Web de una ferretería con sedes en Nasca y Acarí, Perú. El cliente arma una l
 
 ## Qué se puede hacer
 
+- **Elegir un material en la portada**, que cambia de color, foto y título.
 - **Buscar** un material por nombre, marca o medida. Entiende tildes y sinónimos: "fierro 1/2" encuentra la barra de construcción.
-- **Armar una lista** con cantidades por varilla, tubo o ladrillo. Se guarda en el navegador.
+- **Armar una lista** con cantidades por varilla, tubo o ladrillo. Se carga en un palé dibujado y se guarda en el navegador.
 - **Pedir algo que no está en el catálogo**, escribiéndolo con sus propias palabras.
 - **Ver promociones y avisos** que aparecen y desaparecen según sus fechas.
 - **Usar modo claro u oscuro.** Sigue la preferencia del equipo y recuerda el cambio.

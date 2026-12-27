@@ -205,6 +205,25 @@ dialog.panel::backdrop {
   block-size: auto;
 }
 
+/* Portada: cambio de foto y muro de ladrillos. */
+.cambia-foto {
+  transition: opacity 0.45s, translate 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.muro {
+  display: grid;
+  grid-template-columns: repeat(4, 13rem);
+  align-content: center;
+  justify-content: center;
+  gap: 0.25rem 0.5rem;
+  rotate: -8deg;
+}
+.muro img:nth-child(8n + 5),
+.muro img:nth-child(8n + 6),
+.muro img:nth-child(8n + 7),
+.muro img:nth-child(8n + 8) {
+  transform: translateX(-6.5rem);
+}
+
 /* Animaciones: solo si la persona no pidió menos movimiento. */
 @media (prefers-reduced-motion: no-preference) {
   button:active,
@@ -219,6 +238,18 @@ dialog.panel::backdrop {
   }
   .entra-foto > img {
     animation: acercar 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .entra-texto {
+    animation: subir 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  /* En "Mi lista", cada material cae en el palé y al final se amarra. */
+  .cae {
+    animation: caer 0.4s cubic-bezier(0.3, 1.25, 0.6, 1) backwards;
+  }
+  .amarra {
+    transform-box: fill-box;
+    transform-origin: top;
+    animation: amarrar 0.35s cubic-bezier(0.16, 1, 0.3, 1) backwards;
   }
   .cuenta {
     animation: contar 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -254,6 +285,23 @@ dialog.panel::backdrop {
 @keyframes acercar {
   from {
     transform: translateX(6%) scale(1.06);
+  }
+}
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+@keyframes caer {
+  from {
+    opacity: 0;
+    transform: translateY(-5rem);
+  }
+}
+@keyframes amarrar {
+  from {
+    transform: scaleY(0);
   }
 }
 @keyframes contar {
@@ -348,6 +396,7 @@ dialog.panel::backdrop {
   html {
     scroll-behavior: auto;
   }
+  .cambia-foto,
   .burbuja-sedes,
   dialog.panel {
     transition: none;

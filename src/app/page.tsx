@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Promocion } from "@/componentes/Avisos";
 import { Cierre } from "@/componentes/Bloques";
 import { Buscador } from "@/componentes/Buscador";
 import { MARCAS, REPARTO } from "@/datos/negocio";
@@ -55,6 +56,7 @@ export default function Inicio() {
           </div>
         </div>
       </section>
+      <Promocion />
       <div className="fleje" aria-hidden="true" />
 
       <section className="contenedor grid gap-10 pt-16 md:grid-cols-[1fr_1.15fr] md:gap-16 md:pt-24">

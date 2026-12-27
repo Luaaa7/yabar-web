@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { Franja } from "@/componentes/Avisos";
 import { BurbujaWhatsapp } from "@/componentes/BurbujaWhatsapp";
 import { Cabecera } from "@/componentes/Cabecera";
 import { PanelLista } from "@/componentes/PanelLista";
@@ -49,6 +50,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#contenido" className="sr-only z-50 bg-white p-3 focus:not-sr-only focus:fixed">
           Ir al contenido
         </a>
+        <Franja />
         <Cabecera />
         <main id="contenido" className="flex-1">
           {children}

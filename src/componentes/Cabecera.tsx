@@ -18,13 +18,14 @@ const ENLACES = [
 export function Cabecera() {
   const ruta = usePathname();
   const [abierto, setAbierto] = useState(false);
+  const [arriba, setArriba] = useState(0);
   const total = contar(useLista());
   const botonMenu = useRef<HTMLButtonElement>(null);
 
   // Con el menú abierto, lo de atrás no recibe foco; Escape cierra y devuelve el foco al botón.
   useEffect(() => {
     if (!abierto) return;
-    const fondo = document.querySelectorAll<HTMLElement>("main, footer, [data-barra-lista]");
+    const fondo = document.querySelectorAll<HTMLElement>("main, footer, [data-barra-lista], [data-franja-aviso]");
     const escritorio = window.matchMedia("(min-width: 48rem)");
     const cerrar = () => setAbierto(false);
     const tecla = (e: KeyboardEvent) => {
@@ -76,7 +77,11 @@ export function Cabecera() {
           type="button"
           aria-expanded={abierto}
           aria-controls="menu-movil"
-          onClick={() => setAbierto(!abierto)}
+          onClick={(e) => {
+            // Si la franja de avisos está a la vista, el menú empieza más abajo.
+            setArriba(e.currentTarget.closest("header")!.getBoundingClientRect().bottom);
+            setAbierto(!abierto);
+          }}
           className="-mr-2 grid size-11 cursor-pointer place-items-center md:hidden"
         >
           <span className="sr-only">{abierto ? "Cerrar menú" : "Abrir menú"}</span>
@@ -88,7 +93,8 @@ export function Cabecera() {
       {abierto && (
         <div
           id="menu-movil"
-          className="menu-movil sobre-oscuro absolute inset-x-0 top-full flex h-[calc(100dvh-4.5rem)] flex-col justify-between gap-8 overflow-y-auto overscroll-contain bg-tinta px-5 pt-3 pb-8 text-white md:hidden"
+          style={{ height: `calc(100dvh - ${arriba}px)` }}
+          className="menu-movil sobre-oscuro absolute inset-x-0 top-full flex flex-col justify-between gap-8 overflow-y-auto overscroll-contain bg-tinta px-5 pt-3 pb-8 text-white md:hidden"
         >
           <nav aria-label="Menú">
             {ENLACES.map((e) => (

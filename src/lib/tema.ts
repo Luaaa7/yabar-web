@@ -1,8 +1,10 @@
+import { CLAVE_FRANJA } from "./avisos";
+
 const CLAVE = "yabar-tema";
 
-/** Se ejecuta antes de pintar la página, para que no parpadee en el modo equivocado. */
-export const SCRIPT_TEMA = `(function(){var t;try{t=localStorage.getItem("${CLAVE}")}catch(e){}
-if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"oscuro":"claro";document.documentElement.dataset.tema=t})()`;
+/** Se ejecuta antes de pintar la página: pone el modo correcto y recuerda la franja que ya cerraron. */
+export const SCRIPT_TEMA = `(function(){var t,d=document.documentElement.dataset;try{t=localStorage.getItem("${CLAVE}");d.franja=localStorage.getItem("${CLAVE_FRANJA}")||""}catch(e){}
+if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"oscuro":"claro";d.tema=t})()`;
 
 export function cambiarTema() {
   const raiz = document.documentElement;

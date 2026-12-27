@@ -47,6 +47,7 @@ Abre `http://localhost:3000`.
 | Productos y medidas | `src/datos/catalogo.ts` |
 | Teléfonos, direcciones, horario, zonas y marcas | `src/datos/negocio.ts` |
 | Promoción y franja de avisos, con sus fechas | `src/datos/avisos.ts` |
+| Opiniones de clientes | `src/datos/opiniones.ts` |
 | Texto del mensaje de WhatsApp | `src/lib/mensaje.ts` |
 | Cómo se guarda la lista | `src/lib/lista.ts` |
 | Colores, letra y modo oscuro | `src/app/globals.css` |

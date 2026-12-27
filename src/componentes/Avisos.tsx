@@ -5,6 +5,7 @@ import { CerrarFranja } from "@/componentes/CerrarFranja";
 import { FRANJAS, PROMOCIONES } from "@/datos/avisos";
 import { enlaceWhatsapp, SEDES, type SedeId } from "@/datos/negocio";
 import { claveFranja, fechaCorta, hoyEnPeru, vigente } from "@/lib/avisos";
+import { medirWhatsapp } from "@/lib/medicion";
 
 // La página se guarda ya hecha; esto la renueva para que los avisos sigan sus fechas.
 const RENOVAR = { stale: 300, revalidate: 900, expire: 3600 };
@@ -56,6 +57,7 @@ export async function Promocion() {
           {(Object.keys(SEDES) as SedeId[]).map((id) => (
             <a
               key={id}
+              {...medirWhatsapp(id, "promocion")}
               href={enlaceWhatsapp(id, promo.mensaje)}
               target="_blank"
               rel="noopener noreferrer"

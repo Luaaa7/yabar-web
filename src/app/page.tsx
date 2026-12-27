@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Promocion } from "@/componentes/Avisos";
 import { Cierre } from "@/componentes/Bloques";
 import { Buscador } from "@/componentes/Buscador";
+import { Opiniones } from "@/componentes/Opiniones";
 import { MARCAS, REPARTO } from "@/datos/negocio";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -109,6 +110,8 @@ export default function Inicio() {
           ))}
         </div>
       </section>
+
+      <Opiniones />
 
       <section className="bg-polvo">
         <div className="contenedor py-16 md:py-24">

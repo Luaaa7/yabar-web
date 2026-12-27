@@ -2,7 +2,7 @@ export type SedeId = "nasca" | "acari";
 
 export const SEDES: Record<
   SedeId,
-  { nombre: string; direccion: string; telefono: string; whatsapp: string; mapa: string; ficha: string }
+  { nombre: string; direccion: string; telefono: string; whatsapp: string; mapa: string; ficha: string; resena: string }
 > = {
   nasca: {
     nombre: "Nasca",
@@ -11,6 +11,7 @@ export const SEDES: Record<
     whatsapp: "51958345849",
     mapa: "https://www.google.com/maps/dir/?api=1&destination=Ferreteria+Yabar+Nazca&destination_place_id=ChIJhTtN81QfFJERe0tynnQHTu4",
     ficha: "https://maps.google.com/maps?cid=17171670626666171259",
+    resena: "https://search.google.com/local/writereview?placeid=ChIJhTtN81QfFJERe0tynnQHTu4",
   },
   acari: {
     nombre: "Acarí",
@@ -19,6 +20,7 @@ export const SEDES: Record<
     whatsapp: "51945531058",
     mapa: "https://www.google.com/maps/dir/?api=1&destination=Ferreteria+Yabar+Acari&destination_place_id=ChIJA8oXOwDHFZERFzYxYj9Moow",
     ficha: "https://maps.google.com/maps?cid=10133745946651080215",
+    resena: "https://search.google.com/local/writereview?placeid=ChIJA8oXOwDHFZERFzYxYj9Moow",
   },
 };
 

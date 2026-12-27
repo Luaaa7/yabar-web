@@ -19,6 +19,7 @@ import {
   vaciarLista,
 } from "@/lib/lista";
 import { armarMensaje, describirCantidad } from "@/lib/mensaje";
+import { medirWhatsapp } from "@/lib/medicion";
 
 const campo = "mt-1.5 h-12 w-full border-2 border-borde bg-white px-3 placeholder:text-humo focus:border-tinta";
 const opcion =
@@ -236,6 +237,7 @@ export function PanelLista() {
           {total > 0 && (
             <div className="border-t border-linea px-6 py-4">
               <a
+                {...medirWhatsapp(lista.sede, "lista")}
                 href={enlaceWhatsapp(lista.sede, mensaje)}
                 target="_blank"
                 rel="noopener noreferrer"

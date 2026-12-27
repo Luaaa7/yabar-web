@@ -1,4 +1,5 @@
 import { enlaceWhatsapp, SEDES, type SedeId } from "@/datos/negocio";
+import { medirWhatsapp } from "@/lib/medicion";
 
 /** Dos accesos a WhatsApp, uno por sede, con el mensaje ya escrito. */
 export function EnlacesSede({ mensaje }: { mensaje: string }) {
@@ -9,6 +10,7 @@ export function EnlacesSede({ mensaje }: { mensaje: string }) {
         {(Object.keys(SEDES) as SedeId[]).map((id) => (
           <a
             key={id}
+            {...medirWhatsapp(id, "servicios")}
             href={enlaceWhatsapp(id, mensaje)}
             target="_blank"
             rel="noopener noreferrer"

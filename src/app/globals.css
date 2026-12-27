@@ -1,0 +1,355 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--fuente-archivo), system-ui, sans-serif;
+}
+
+@theme {
+  --color-white: #fff;
+  --color-coral: #f7472f;
+  --color-whatsapp: #128c4b;
+  --color-whatsapp-texto: #0f7a41;
+  --color-tinta: #16100c;
+  --color-tierra: #4a3327;
+  --color-humo: #6a5f57;
+  --color-linea: #ddd6d0;
+  --color-borde: #8a7d73;
+  --color-polvo: #f4f1ee;
+}
+
+/*
+ * Modo oscuro: se invierten los colores base y el resto del sitio los sigue.
+ * Lo que lleva "fijo" (coral, pie, cintas) se ve igual en los dos modos.
+ */
+:root[data-tema="oscuro"] {
+  color-scheme: dark;
+  --color-white: #17110d;
+  --color-tinta: #f6efe9;
+  --color-tierra: #d5c8be;
+  --color-humo: #ab9d93;
+  --color-linea: #3d322b;
+  --color-borde: #85766b;
+  --color-whatsapp-texto: #2fc475;
+  --color-polvo: #221a15;
+}
+
+.fijo {
+  color-scheme: light;
+  --color-white: #fff;
+  --color-tinta: #16100c;
+  --color-tierra: #4a3327;
+  --color-humo: #6a5f57;
+  --color-linea: #ddd6d0;
+  --color-borde: #8a7d73;
+  --color-polvo: #f4f1ee;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  background: var(--color-white);
+  color: var(--color-tinta);
+}
+
+/* La letra ancha y pesada de los afiches de Yabar. */
+@utility titular {
+  font-weight: 850;
+  font-stretch: 125%;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+@utility contenedor {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 80rem;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+/* Fleje: la cinta con que Yabar amarra sus palés. */
+@utility fleje {
+  background: #16100c url("/marca/fleje.png") repeat-x center / auto 0.95rem;
+  height: 2.75rem;
+}
+
+::selection {
+  background: #16100c;
+  color: #fff;
+}
+
+/* Con la lista o el menú abiertos, la página de atrás no se mueve. */
+@media (max-width: 47.99rem) {
+  html:has(dialog[open], #menu-movil) {
+    overflow: hidden;
+  }
+}
+
+/* En productos hay que dejar sitio también al menú fijo. */
+html:has(#productos) {
+  scroll-padding-top: 9rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-tinta);
+  outline-offset: 3px;
+}
+
+.sobre-oscuro :focus-visible {
+  outline-color: #fff;
+}
+
+/* Las fotos de producto y los logos tienen fondo blanco. */
+@utility placa {
+  [data-tema="oscuro"] & {
+    background: #fff;
+    padding: 0.75rem;
+    object-position: center;
+  }
+}
+
+input[type="number"] {
+  appearance: textfield;
+}
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  appearance: none;
+}
+
+dialog.panel {
+  margin: 0 0 0 auto;
+  height: 100dvh;
+  max-height: none;
+  width: min(30rem, 100vw);
+  max-width: none;
+  translate: 100% 0;
+  transition: translate 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), overlay 0.28s allow-discrete, display 0.28s allow-discrete;
+}
+dialog.panel[open] {
+  translate: 0 0;
+}
+@starting-style {
+  dialog.panel[open] {
+    translate: 100% 0;
+  }
+}
+dialog.panel::backdrop {
+  background: rgb(22 16 12 / 0.55);
+}
+
+/* La ruta de reparto: una línea que une las paradas. */
+.ruta {
+  position: relative;
+  view-timeline: --ruta block;
+}
+.ruta::before,
+.ruta::after {
+  content: "";
+  position: absolute;
+  inset: 1.6rem auto 2.6rem 0.4375rem;
+  width: 2px;
+  background: rgb(255 255 255 / 0.25);
+}
+.ruta::after {
+  background: var(--color-coral);
+  transform-origin: top;
+}
+.ruta li::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 1.05rem;
+  left: 0;
+  width: 1rem;
+  height: 1rem;
+  background: var(--color-coral);
+}
+
+/* Marcas: cuadrícula por defecto; dos filas que se cruzan al bajar si el navegador puede. */
+.marcas {
+  display: grid;
+  gap: 0.75rem;
+  view-timeline: --marcas block;
+}
+.marcas-fila {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+@media (min-width: 48rem) {
+  .marcas-fila {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+.foto-zoom {
+  transition: scale 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.group:hover .foto-zoom {
+  scale: 1.03;
+}
+
+.desplegable {
+  interpolate-size: allow-keywords;
+}
+.desplegable::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition: block-size 0.25s cubic-bezier(0.16, 1, 0.3, 1), content-visibility 0.25s allow-discrete;
+}
+.desplegable[open]::details-content {
+  block-size: auto;
+}
+
+/* Animaciones: solo si la persona no pidió menos movimiento. */
+@media (prefers-reduced-motion: no-preference) {
+  button:active,
+  a[class*="bg-tinta"]:active,
+  a[class*="bg-coral"]:active {
+    translate: 0 1px;
+  }
+
+  /* Al entrar, el fleje se estira de lado a lado, como al amarrar un palé. */
+  main .fleje {
+    animation: estirar 0.75s 0.1s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  .entra-foto > img {
+    animation: acercar 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .cuenta {
+    animation: contar 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* La línea avanza de parada en parada mientras bajas. */
+  @supports (animation-timeline: view()) {
+    .ruta::after {
+      animation: recorrer linear both;
+      animation-timeline: --ruta;
+      animation-range: cover 25% cover 60%;
+    }
+    .marcas-fila {
+      width: max-content;
+      grid-template-columns: repeat(6, clamp(10.5rem, 21vw, 26rem));
+      animation: cruzar linear both;
+      animation-timeline: --marcas;
+      animation-range: cover 24% cover 74%;
+    }
+    .marcas-fila:nth-child(2) {
+      animation-direction: reverse;
+    }
+  }
+}
+@keyframes estirar {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes acercar {
+  from {
+    transform: translateX(6%) scale(1.06);
+  }
+}
+@keyframes contar {
+  from {
+    transform: scale(1.5);
+  }
+}
+@keyframes cruzar {
+  to {
+    transform: translateX(calc(100vw - 100%));
+  }
+}
+@keyframes recorrer {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+/* Menú "Por mayor". Donde el navegador no permite diseñarlo, queda el del sistema. */
+@supports (appearance: base-select) {
+  .menu-cantidad,
+  .menu-cantidad::picker(select) {
+    appearance: base-select;
+  }
+  .menu-cantidad::picker(select) {
+    position-area: block-end span-inline-start;
+    position-try-fallbacks: flip-inline, flip-block, flip-block flip-inline;
+    width: 15rem;
+    margin-block: 0.25rem;
+    padding: 0;
+    border: 2px solid var(--color-tinta);
+    border-radius: 0;
+    background: var(--color-white);
+    color: var(--color-tinta);
+    box-shadow: 0 8px 30px rgb(22 16 12 / 0.35);
+  }
+  .menu-cantidad option {
+    min-height: 2.75rem;
+    padding-inline: 1rem;
+    font-weight: 600;
+    outline: none;
+  }
+  .menu-cantidad option[hidden] {
+    display: none;
+  }
+  .menu-cantidad option + option:not(:nth-child(2)) {
+    border-top: 1px solid var(--color-linea);
+  }
+  .menu-cantidad option::checkmark {
+    display: none;
+  }
+  .menu-cantidad option:hover,
+  .menu-cantidad:not(:has(option:hover)) option:focus-visible {
+    background: var(--color-tinta);
+    color: var(--color-white);
+  }
+}
+
+.burbuja-sedes {
+  transform-origin: bottom right;
+  transition: opacity 0.18s, scale 0.18s cubic-bezier(0.16, 1, 0.3, 1), overlay 0.18s allow-discrete, display 0.18s allow-discrete;
+  opacity: 0;
+  scale: 0.92;
+}
+.burbuja-sedes:popover-open {
+  opacity: 1;
+  scale: 1;
+}
+@starting-style {
+  .burbuja-sedes:popover-open {
+    opacity: 0;
+    scale: 0.92;
+  }
+}
+
+.menu-movil {
+  animation: bajar 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes bajar {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-movil {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  .burbuja-sedes,
+  dialog.panel {
+    transition: none;
+  }
+}

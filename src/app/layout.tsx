@@ -21,7 +21,8 @@ export const metadata: Metadata = {
   title: { default: "Yabar Ferretería | Materiales de construcción en Nasca y Acarí", template: "%s | Yabar Ferretería" },
   description:
     "Fierro, cemento, ladrillo y tubería en Nasca y Acarí. Arma tu lista de materiales y pide tu cotización por WhatsApp. Entregamos en tu obra.",
-  openGraph: { locale: "es_PE", type: "website", siteName: "Yabar Ferretería", images: ["/fotos/rebar-stack.jpg"] },
+  openGraph: { locale: "es_PE", type: "website", siteName: "Yabar Ferretería", images: [{ url: "/compartir.jpg", width: 1200, height: 630, alt: "Yabar Ferretería: cotiza tus materiales en Nasca y Acarí" }] },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = { themeColor: "#f7472f" };

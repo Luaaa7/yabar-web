@@ -28,7 +28,11 @@ export default function Contacto() {
           return (
             <address key={id} className="border-t-4 border-tinta pt-6 not-italic">
               <h2 className="titular text-[clamp(2rem,4vw,3.25rem)]">{s.nombre}</h2>
-              <p className="mt-4 max-w-sm text-lg text-tierra">{s.direccion}</p>
+              <p className="mt-4 max-w-sm text-lg text-tierra">
+                <a href={s.mapa} target="_blank" rel="noopener noreferrer" className="inline-block py-2 underline underline-offset-4 hover:decoration-2">
+                  {s.direccion}
+                </a>
+              </p>
               <a href={`tel:+${s.whatsapp}`} className="mt-2 inline-block py-2 text-2xl font-bold tabular-nums hover:underline">
                 {s.telefono}
               </a>
@@ -43,7 +47,7 @@ export default function Contacto() {
                   Escribir por WhatsApp
                 </a>
                 <a href={s.mapa} target="_blank" rel="noopener noreferrer" className="flex h-12 items-center justify-center border-2 border-tinta px-3 md:px-6 whitespace-nowrap font-semibold hover:bg-tinta hover:text-white">
-                  Cómo llegar
+                  Ver en el mapa
                 </a>
               </div>
             </address>

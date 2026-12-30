@@ -28,7 +28,11 @@ export function Pie() {
         {Object.values(SEDES).map((s) => (
           <address key={s.nombre} className="not-italic">
             <h2 className="titular text-xl">{s.nombre}</h2>
-            <p className="mt-3 text-white/75">{s.direccion}</p>
+            <p className="mt-1 text-white/75">
+              <a href={s.mapa} target="_blank" rel="noopener noreferrer" className="inline-block py-2 hover:text-white hover:underline">
+                {s.direccion}
+              </a>
+            </p>
             <a href={`tel:+${s.whatsapp}`} className="inline-block py-2 text-lg font-semibold tabular-nums hover:underline">
               {s.telefono}
             </a>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Cierre, Encabezado } from "@/componentes/Bloques";
+import { PedirOpinion } from "@/componentes/Opiniones";
 
 export const metadata: Metadata = {
   title: "Nosotros",
@@ -41,6 +42,7 @@ export default function Nosotros() {
           </dl>
         </div>
       </section>
+      <PedirOpinion />
       <Cierre titulo="Cuéntanos de tu obra" texto="Arma una lista con lo que necesitas y te asesoramos con las cantidades." />
     </>
   );

@@ -5,9 +5,8 @@ import { Cantidad } from "@/componentes/Cantidad";
 import { buscar } from "@/datos/catalogo";
 import { abrirLista, agregarOtro } from "@/lib/lista";
 
-const EJEMPLOS = ["fierro 1/2", "cemento", "pandereta"];
-
-export function Buscador() {
+/** "children" se muestra debajo mientras no se está buscando. */
+export function Buscador({ children }: { children?: React.ReactNode }) {
   const [consulta, setConsulta] = useState("");
   const resultados = buscar(consulta);
   const buscando = consulta.trim().length > 0;
@@ -26,21 +25,7 @@ export function Buscador() {
         placeholder="Escribe material o medida"
         className="mt-3 h-16 w-full bg-white px-5 text-lg text-tinta placeholder:text-humo"
       />
-      {!buscando && (
-        <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1">
-          Prueba con
-          {EJEMPLOS.map((e) => (
-            <button
-              key={e}
-              type="button"
-              onClick={() => setConsulta(e)}
-              className="cursor-pointer py-2.5 font-semibold underline decoration-2 underline-offset-4 hover:no-underline"
-            >
-              {e}
-            </button>
-          ))}
-        </p>
-      )}
+      {!buscando && children}
       <p role="status" className="sr-only">
         {buscando && `${resultados.length} ${resultados.length === 1 ? "resultado" : "resultados"}`}
       </p>

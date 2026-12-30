@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Encabezado } from "@/componentes/Bloques";
 import { enlaceWhatsapp, HORARIO, SEDES, type SedeId } from "@/datos/negocio";
+import { medirWhatsapp } from "@/lib/medicion";
 
 export const metadata: Metadata = {
   title: "Contacto en Nasca y Acarí",
@@ -33,6 +34,7 @@ export default function Contacto() {
               </a>
               <div className="mt-6 grid max-w-md gap-2 min-[440px]:grid-cols-2 md:flex md:flex-wrap">
                 <a
+                  {...medirWhatsapp(id, "contacto")}
                   href={enlaceWhatsapp(id, "Hola Yabar, quisiera hacer una consulta")}
                   target="_blank"
                   rel="noopener noreferrer"

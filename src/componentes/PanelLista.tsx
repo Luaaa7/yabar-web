@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Cantidad } from "@/componentes/Cantidad";
+import { Pale } from "@/componentes/Pale";
 import { PRODUCTO_POR_ID } from "@/datos/catalogo";
 import { enlaceWhatsapp, SEDES, type SedeId, ZONAS } from "@/datos/negocio";
 import {
@@ -19,6 +20,7 @@ import {
   vaciarLista,
 } from "@/lib/lista";
 import { armarMensaje, describirCantidad } from "@/lib/mensaje";
+import { medirWhatsapp } from "@/lib/medicion";
 
 const campo = "mt-1.5 h-12 w-full border-2 border-borde bg-white px-3 placeholder:text-humo focus:border-tinta";
 const opcion =
@@ -119,32 +121,35 @@ export function PanelLista() {
                 </Link>
               </div>
             ) : (
-              <ul className="border-t border-linea">
-                {productos.map((p) => (
-                  <li key={p.id} className="flex items-center justify-between gap-4 border-b border-linea py-3">
-                    <span>
-                      <strong className="block leading-tight">
-                        {p.nombre} {p.medida}
-                      </strong>
-                      <span className="text-sm text-humo">
-                        {p.marca}, {describirCantidad({ cantidad: lista.cantidades[p.id], unidad: p.unidad, porMillar: p.porMillar })}
+              <>
+                <Pale cargas={[...productos.map((p) => p.categoria), ...lista.otros.map(() => "Otro" as const)]} />
+                <ul>
+                  {productos.map((p) => (
+                    <li key={p.id} className="flex items-center justify-between gap-4 border-b border-linea py-3">
+                      <span>
+                        <strong className="block leading-tight">
+                          {p.nombre} {p.medida}
+                        </strong>
+                        <span className="text-sm text-humo">
+                          {p.marca}, {describirCantidad({ cantidad: lista.cantidades[p.id], unidad: p.unidad, porMillar: p.porMillar })}
+                        </span>
                       </span>
-                    </span>
-                    <Cantidad modo="resumen" id={p.id} unidades={p.unidad[1]} cantidades={p.cantidades} porMillar={p.porMillar} descripcion={`${p.nombre} ${p.medida}`} alQuitar={() => recordar(`Quitaste ${p.nombre} ${p.medida}.`)} />
-                  </li>
-                ))}
-                {lista.otros.map((texto, i) => (
-                  <li key={`${texto}-${i}`} className="flex items-center justify-between gap-4 border-b border-linea py-3">
-                    <strong className="leading-tight break-words">{texto}</strong>
-                    <button type="button" onClick={() => {
-                        recordar(`Quitaste ${texto}.`);
-                        quitarOtro(i);
-                      }} className="h-11 shrink-0 cursor-pointer px-2 underline underline-offset-4">
-                      Quitar
-                    </button>
-                  </li>
-                ))}
-              </ul>
+                      <Cantidad modo="resumen" id={p.id} unidades={p.unidad[1]} cantidades={p.cantidades} porMillar={p.porMillar} descripcion={`${p.nombre} ${p.medida}`} alQuitar={() => recordar(`Quitaste ${p.nombre} ${p.medida}.`)} />
+                    </li>
+                  ))}
+                  {lista.otros.map((texto, i) => (
+                    <li key={`${texto}-${i}`} className="flex items-center justify-between gap-4 border-b border-linea py-3">
+                      <strong className="leading-tight break-words">{texto}</strong>
+                      <button type="button" onClick={() => {
+                          recordar(`Quitaste ${texto}.`);
+                          quitarOtro(i);
+                        }} className="h-11 shrink-0 cursor-pointer px-2 underline underline-offset-4">
+                        Quitar
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </>
             )}
 
             <form
@@ -236,6 +241,7 @@ export function PanelLista() {
           {total > 0 && (
             <div className="border-t border-linea px-6 py-4">
               <a
+                {...medirWhatsapp(lista.sede, "lista")}
                 href={enlaceWhatsapp(lista.sede, mensaje)}
                 target="_blank"
                 rel="noopener noreferrer"

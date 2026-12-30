@@ -3,6 +3,7 @@
 import { Icono } from "@/componentes/Icono";
 import { enlaceWhatsapp, SEDES, type SedeId } from "@/datos/negocio";
 import { contar, useLista } from "@/lib/lista";
+import { medirWhatsapp } from "@/lib/medicion";
 
 /** Botón flotante de WhatsApp. Al tocarlo se elige la sede y se abre el chat. */
 export function BurbujaWhatsapp() {
@@ -29,6 +30,7 @@ export function BurbujaWhatsapp() {
           {(Object.keys(SEDES) as SedeId[]).map((id) => (
             <li key={id}>
               <a
+                {...medirWhatsapp(id, "burbuja")}
                 href={enlaceWhatsapp(id, "Hola Yabar, quisiera hacer una consulta")}
                 target="_blank"
                 rel="noopener noreferrer"
